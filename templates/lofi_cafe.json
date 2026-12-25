@@ -1,0 +1,3346 @@
+{
+  "title": "落日喫茶店 · Lo-fi Jazz Sunset",
+  "bpm": 78.0,
+  "key": "F major",
+  "time_signature": [
+    4,
+    4
+  ],
+  "seed": 8080,
+  "tracks": [
+    {
+      "name": "Lo-fi 鼓组 · 黑胶颗粒",
+      "instrument": "drumkit.custom",
+      "kit": "drumkit.lofi",
+      "engine": "synth",
+      "gain_db": 0.0,
+      "reverb": 0.12,
+      "swing": 0.32,
+      "humanize": 0.11,
+      "compressor": 0.25,
+      "drums": [
+        {
+          "t": 0.0,
+          "pattern": {
+            "rimshot": "....x.......x..."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 4.0,
+          "pattern": {
+            "rimshot": "....x.......x..+"
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 8.0,
+          "pattern": {
+            "shaker": "..x...x...x...x.",
+            "closed_hat": "........x......."
+          },
+          "repeat": 2,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 16.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.95
+        },
+        {
+          "t": 20.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x.",
+            "shaker": "..x...x...x...x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.95
+        },
+        {
+          "t": 24.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.95
+        },
+        {
+          "t": 28.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X..+",
+            "closed_hat": "x.x.x.x.x.x.x.x.",
+            "shaker": "..x...x...x...x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.95
+        },
+        {
+          "t": 32.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.95
+        },
+        {
+          "t": 36.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x.",
+            "shaker": "..x...x...x...x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.95
+        },
+        {
+          "t": 40.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.95
+        },
+        {
+          "t": 44.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X..+",
+            "closed_hat": "x.x.x.x.x.x.x.x.",
+            "open_hat": "..............o.",
+            "shaker": "..x...x...x...x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.95
+        },
+        {
+          "t": 48.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 52.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x.",
+            "shaker": "..x...x...x...x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 56.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 60.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X..+",
+            "closed_hat": "x.x.x.x.x.x.x.x.",
+            "shaker": "..x...x...x...x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 64.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 68.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x.",
+            "shaker": "..x...x...x...x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 72.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 76.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X..+",
+            "closed_hat": "x.x.x.x.x.x.x.x.",
+            "open_hat": "..............o.",
+            "shaker": "..x...x...x...x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 80.0,
+          "pattern": {
+            "kick": "X.......X.......",
+            "rimshot": "........X......."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 84.0,
+          "pattern": {
+            "kick": "X.......X.......",
+            "rimshot": "........X......."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 88.0,
+          "pattern": {
+            "kick": "X.......X.......",
+            "rimshot": "........X......."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 1.0
+        },
+        {
+          "t": 96.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.85
+        },
+        {
+          "t": 100.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.85
+        },
+        {
+          "t": 104.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.85
+        },
+        {
+          "t": 108.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.85
+        },
+        {
+          "t": 112.0,
+          "pattern": {
+            "kick": "X......X..X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.85
+        },
+        {
+          "t": 116.0,
+          "pattern": {
+            "kick": "X.....X...X.....",
+            "snare": "....X.......X...",
+            "closed_hat": "x.x.x.x.x.x.x.x."
+          },
+          "repeat": 1,
+          "step": 0.25,
+          "vel_scale": 0.85
+        }
+      ],
+      "drum_notes": [
+        {
+          "t": 92.0,
+          "drum": "snare",
+          "vel": 0.25
+        },
+        {
+          "t": 92.25,
+          "drum": "snare",
+          "vel": 0.29
+        },
+        {
+          "t": 92.5,
+          "drum": "snare",
+          "vel": 0.33
+        },
+        {
+          "t": 92.75,
+          "drum": "snare",
+          "vel": 0.37
+        },
+        {
+          "t": 93.0,
+          "drum": "snare",
+          "vel": 0.41000000000000003
+        },
+        {
+          "t": 93.25,
+          "drum": "snare",
+          "vel": 0.45
+        },
+        {
+          "t": 93.5,
+          "drum": "snare",
+          "vel": 0.49
+        },
+        {
+          "t": 93.75,
+          "drum": "snare",
+          "vel": 0.53
+        },
+        {
+          "t": 94.0,
+          "drum": "snare",
+          "vel": 0.5700000000000001
+        },
+        {
+          "t": 94.25,
+          "drum": "snare",
+          "vel": 0.61
+        },
+        {
+          "t": 94.5,
+          "drum": "snare",
+          "vel": 0.65
+        },
+        {
+          "t": 94.75,
+          "drum": "snare",
+          "vel": 0.69
+        },
+        {
+          "t": 120,
+          "drum": "kick",
+          "vel": 0.6
+        },
+        {
+          "t": 122.5,
+          "drum": "rimshot",
+          "vel": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Rhodes 电钢琴",
+      "instrument": "ep.rhodes",
+      "gain_db": -0.5,
+      "pan": -0.08,
+      "reverb": 0.3,
+      "chorus": 0.34,
+      "delay": 0.1,
+      "swing": 0.28,
+      "humanize": 0.09,
+      "chords": [
+        {
+          "t": 0.0,
+          "dur": 1.6,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 2.5,
+          "dur": 1.1,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 4.0,
+          "dur": 1.6,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 6.5,
+          "dur": 1.1,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 7.5,
+          "dur": 0.45,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 8.0,
+          "dur": 1.6,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 10.5,
+          "dur": 1.1,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 12.0,
+          "dur": 1.6,
+          "chord": "C7b9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 14.5,
+          "dur": 1.1,
+          "chord": "C7b9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 15.5,
+          "dur": 0.45,
+          "chord": "C7b9",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 16.0,
+          "dur": 1.6,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 18.5,
+          "dur": 1.1,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 20.0,
+          "dur": 1.6,
+          "chord": "Dm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 22.5,
+          "dur": 1.1,
+          "chord": "Dm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 23.5,
+          "dur": 0.45,
+          "chord": "Dm7",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 24.0,
+          "dur": 1.6,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 26.5,
+          "dur": 1.1,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 28.0,
+          "dur": 1.6,
+          "chord": "C9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 30.5,
+          "dur": 1.1,
+          "chord": "C9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 31.5,
+          "dur": 0.45,
+          "chord": "C9",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 32.0,
+          "dur": 1.6,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 34.5,
+          "dur": 1.1,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 36.0,
+          "dur": 1.6,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 38.5,
+          "dur": 1.1,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 39.5,
+          "dur": 0.45,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 40.0,
+          "dur": 1.6,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 42.5,
+          "dur": 1.1,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 44.0,
+          "dur": 1.6,
+          "chord": "C7b9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 46.5,
+          "dur": 1.1,
+          "chord": "C7b9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 47.5,
+          "dur": 0.45,
+          "chord": "C7b9",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 48.0,
+          "dur": 1.6,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 50.5,
+          "dur": 1.1,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 52.0,
+          "dur": 1.6,
+          "chord": "Dm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 54.5,
+          "dur": 1.1,
+          "chord": "Dm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 55.5,
+          "dur": 0.45,
+          "chord": "Dm7",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 56.0,
+          "dur": 1.6,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 58.5,
+          "dur": 1.1,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 60.0,
+          "dur": 1.6,
+          "chord": "C9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 62.5,
+          "dur": 1.1,
+          "chord": "C9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 63.5,
+          "dur": 0.45,
+          "chord": "C9",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 64.0,
+          "dur": 1.6,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 66.5,
+          "dur": 1.1,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 68.0,
+          "dur": 1.6,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 70.5,
+          "dur": 1.1,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 71.5,
+          "dur": 0.45,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 72.0,
+          "dur": 1.6,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 74.5,
+          "dur": 1.1,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 76.0,
+          "dur": 1.6,
+          "chord": "C7b9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 78.5,
+          "dur": 1.1,
+          "chord": "C7b9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 79.5,
+          "dur": 0.45,
+          "chord": "C7b9",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 80.0,
+          "dur": 1.6,
+          "chord": "Bbmaj7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 82.5,
+          "dur": 1.1,
+          "chord": "Bbmaj7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 84.0,
+          "dur": 1.6,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 86.5,
+          "dur": 1.1,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 87.5,
+          "dur": 0.45,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 88.0,
+          "dur": 1.6,
+          "chord": "Gm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 90.5,
+          "dur": 1.1,
+          "chord": "Gm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 92.0,
+          "dur": 1.6,
+          "chord": "C7sus4",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 94.5,
+          "dur": 1.1,
+          "chord": "C7sus4",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 95.5,
+          "dur": 0.45,
+          "chord": "C7sus4",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 96.0,
+          "dur": 1.6,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 98.5,
+          "dur": 1.1,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 100.0,
+          "dur": 1.6,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 102.5,
+          "dur": 1.1,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 103.5,
+          "dur": 0.45,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 104.0,
+          "dur": 1.6,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 106.5,
+          "dur": 1.1,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 108.0,
+          "dur": 1.6,
+          "chord": "C7b9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 110.5,
+          "dur": 1.1,
+          "chord": "C7b9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 111.5,
+          "dur": 0.45,
+          "chord": "C7b9",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 112.0,
+          "dur": 1.6,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 114.5,
+          "dur": 1.1,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 116.0,
+          "dur": 1.6,
+          "chord": "Dm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 118.5,
+          "dur": 1.1,
+          "chord": "Dm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 119.5,
+          "dur": 0.45,
+          "chord": "Dm7",
+          "voicing": "shell",
+          "octave": 4,
+          "vel": 0.44
+        },
+        {
+          "t": 120.0,
+          "dur": 1.6,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 122.5,
+          "dur": 1.1,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 124.0,
+          "dur": 1.6,
+          "chord": "Fmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.66,
+          "strum": 0.022
+        },
+        {
+          "t": 126.5,
+          "dur": 1.1,
+          "chord": "Fmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.56,
+          "strum": 0.018
+        },
+        {
+          "t": 124.0,
+          "dur": 8.0,
+          "chord": "Fmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.6,
+          "strum": 0.035
+        }
+      ],
+      "sustain": [
+        {
+          "t": 0.0,
+          "dur": 4.0
+        },
+        {
+          "t": 4.0,
+          "dur": 4.0
+        },
+        {
+          "t": 8.0,
+          "dur": 4.0
+        },
+        {
+          "t": 12.0,
+          "dur": 4.0
+        },
+        {
+          "t": 16.0,
+          "dur": 4.0
+        },
+        {
+          "t": 20.0,
+          "dur": 4.0
+        },
+        {
+          "t": 24.0,
+          "dur": 4.0
+        },
+        {
+          "t": 28.0,
+          "dur": 4.0
+        },
+        {
+          "t": 32.0,
+          "dur": 4.0
+        },
+        {
+          "t": 36.0,
+          "dur": 4.0
+        },
+        {
+          "t": 40.0,
+          "dur": 4.0
+        },
+        {
+          "t": 44.0,
+          "dur": 4.0
+        },
+        {
+          "t": 48.0,
+          "dur": 4.0
+        },
+        {
+          "t": 52.0,
+          "dur": 4.0
+        },
+        {
+          "t": 56.0,
+          "dur": 4.0
+        },
+        {
+          "t": 60.0,
+          "dur": 4.0
+        },
+        {
+          "t": 64.0,
+          "dur": 4.0
+        },
+        {
+          "t": 68.0,
+          "dur": 4.0
+        },
+        {
+          "t": 72.0,
+          "dur": 4.0
+        },
+        {
+          "t": 76.0,
+          "dur": 4.0
+        },
+        {
+          "t": 80.0,
+          "dur": 4.0
+        },
+        {
+          "t": 84.0,
+          "dur": 4.0
+        },
+        {
+          "t": 88.0,
+          "dur": 4.0
+        },
+        {
+          "t": 92.0,
+          "dur": 4.0
+        },
+        {
+          "t": 96.0,
+          "dur": 4.0
+        },
+        {
+          "t": 100.0,
+          "dur": 4.0
+        },
+        {
+          "t": 104.0,
+          "dur": 4.0
+        },
+        {
+          "t": 108.0,
+          "dur": 4.0
+        },
+        {
+          "t": 112.0,
+          "dur": 4.0
+        },
+        {
+          "t": 116.0,
+          "dur": 4.0
+        },
+        {
+          "t": 120.0,
+          "dur": 4.0
+        },
+        {
+          "t": 124.0,
+          "dur": 4.0
+        },
+        {
+          "t": 120.0,
+          "dur": 12.0
+        }
+      ]
+    },
+    {
+      "name": "爵士吉他 · 省略根音",
+      "instrument": "guitar.jazz",
+      "gain_db": -2.5,
+      "pan": 0.32,
+      "reverb": 0.22,
+      "humanize": 0.08,
+      "swing": 0.25,
+      "chords": [
+        {
+          "t": 17.5,
+          "dur": 0.75,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 19.25,
+          "dur": 0.5,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 21.5,
+          "dur": 0.75,
+          "chord": "Dm7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 25.5,
+          "dur": 0.75,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 27.25,
+          "dur": 0.5,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 29.5,
+          "dur": 0.75,
+          "chord": "C9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 33.5,
+          "dur": 0.75,
+          "chord": "Bbmaj9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 35.25,
+          "dur": 0.5,
+          "chord": "Bbmaj9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 37.5,
+          "dur": 0.75,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 41.5,
+          "dur": 0.75,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 43.25,
+          "dur": 0.5,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 45.5,
+          "dur": 0.75,
+          "chord": "C7b9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 49.5,
+          "dur": 0.75,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 51.25,
+          "dur": 0.5,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 53.5,
+          "dur": 0.75,
+          "chord": "Dm7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 57.5,
+          "dur": 0.75,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 59.25,
+          "dur": 0.5,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 61.5,
+          "dur": 0.75,
+          "chord": "C9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 65.5,
+          "dur": 0.75,
+          "chord": "Bbmaj9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 67.25,
+          "dur": 0.5,
+          "chord": "Bbmaj9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 69.5,
+          "dur": 0.75,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 73.5,
+          "dur": 0.75,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 75.25,
+          "dur": 0.5,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 77.5,
+          "dur": 0.75,
+          "chord": "C7b9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 81.5,
+          "dur": 0.75,
+          "chord": "Bbmaj7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 83.25,
+          "dur": 0.5,
+          "chord": "Bbmaj7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 85.5,
+          "dur": 0.75,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 89.5,
+          "dur": 0.75,
+          "chord": "Gm7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 91.25,
+          "dur": 0.5,
+          "chord": "Gm7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 93.5,
+          "dur": 0.75,
+          "chord": "C7sus4",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 97.5,
+          "dur": 0.75,
+          "chord": "Bbmaj9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 99.25,
+          "dur": 0.5,
+          "chord": "Bbmaj9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 101.5,
+          "dur": 0.75,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 105.5,
+          "dur": 0.75,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 107.25,
+          "dur": 0.5,
+          "chord": "Gm9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 109.5,
+          "dur": 0.75,
+          "chord": "C7b9",
+          "voicing": "rootless",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 113.5,
+          "dur": 0.75,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        },
+        {
+          "t": 115.25,
+          "dur": 0.5,
+          "chord": "Am7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.44,
+          "strum": 0.012
+        },
+        {
+          "t": 117.5,
+          "dur": 0.75,
+          "chord": "Dm7",
+          "voicing": "shell",
+          "octave": 3,
+          "vel": 0.52,
+          "strum": 0.014
+        }
+      ]
+    },
+    {
+      "name": "指弹贝斯 · 半音趋近",
+      "instrument": "bass.finger",
+      "gain_db": -0.5,
+      "humanize": 0.06,
+      "swing": 0.18,
+      "notes": [
+        {
+          "t": 8.0,
+          "dur": 1.4,
+          "note": 43,
+          "vel": 0.82
+        },
+        {
+          "t": 9.5,
+          "dur": 0.5,
+          "note": 50,
+          "vel": 0.65
+        },
+        {
+          "t": 10.0,
+          "dur": 0.75,
+          "note": 50,
+          "vel": 0.72
+        },
+        {
+          "t": 11.0,
+          "dur": 0.45,
+          "note": 46,
+          "vel": 0.66
+        },
+        {
+          "t": 11.5,
+          "dur": 0.45,
+          "note": 47,
+          "vel": 0.68
+        },
+        {
+          "t": 12.0,
+          "dur": 1.4,
+          "note": 36,
+          "vel": 0.82
+        },
+        {
+          "t": 13.5,
+          "dur": 0.5,
+          "note": 43,
+          "vel": 0.65
+        },
+        {
+          "t": 14.0,
+          "dur": 0.75,
+          "note": 43,
+          "vel": 0.72
+        },
+        {
+          "t": 15.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 15.5,
+          "dur": 0.45,
+          "note": 44,
+          "vel": 0.68
+        },
+        {
+          "t": 16.0,
+          "dur": 1.4,
+          "note": 45,
+          "vel": 0.82
+        },
+        {
+          "t": 17.5,
+          "dur": 0.5,
+          "note": 52,
+          "vel": 0.65
+        },
+        {
+          "t": 18.0,
+          "dur": 0.75,
+          "note": 52,
+          "vel": 0.72
+        },
+        {
+          "t": 19.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 19.5,
+          "dur": 0.45,
+          "note": 49,
+          "vel": 0.68
+        },
+        {
+          "t": 20.0,
+          "dur": 1.4,
+          "note": 38,
+          "vel": 0.82
+        },
+        {
+          "t": 21.5,
+          "dur": 0.5,
+          "note": 45,
+          "vel": 0.65
+        },
+        {
+          "t": 22.0,
+          "dur": 0.75,
+          "note": 45,
+          "vel": 0.72
+        },
+        {
+          "t": 23.0,
+          "dur": 0.45,
+          "note": 41,
+          "vel": 0.66
+        },
+        {
+          "t": 23.5,
+          "dur": 0.45,
+          "note": 42,
+          "vel": 0.68
+        },
+        {
+          "t": 24.0,
+          "dur": 1.4,
+          "note": 43,
+          "vel": 0.82
+        },
+        {
+          "t": 25.5,
+          "dur": 0.5,
+          "note": 50,
+          "vel": 0.65
+        },
+        {
+          "t": 26.0,
+          "dur": 0.75,
+          "note": 50,
+          "vel": 0.72
+        },
+        {
+          "t": 27.0,
+          "dur": 0.45,
+          "note": 46,
+          "vel": 0.66
+        },
+        {
+          "t": 27.5,
+          "dur": 0.45,
+          "note": 47,
+          "vel": 0.68
+        },
+        {
+          "t": 28.0,
+          "dur": 1.4,
+          "note": 36,
+          "vel": 0.82
+        },
+        {
+          "t": 29.5,
+          "dur": 0.5,
+          "note": 43,
+          "vel": 0.65
+        },
+        {
+          "t": 30.0,
+          "dur": 0.75,
+          "note": 43,
+          "vel": 0.72
+        },
+        {
+          "t": 31.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 31.5,
+          "dur": 0.45,
+          "note": 45,
+          "vel": 0.68
+        },
+        {
+          "t": 32.0,
+          "dur": 1.4,
+          "note": 46,
+          "vel": 0.82
+        },
+        {
+          "t": 33.5,
+          "dur": 0.5,
+          "note": 53,
+          "vel": 0.65
+        },
+        {
+          "t": 34.0,
+          "dur": 0.75,
+          "note": 53,
+          "vel": 0.72
+        },
+        {
+          "t": 35.0,
+          "dur": 0.45,
+          "note": 49,
+          "vel": 0.66
+        },
+        {
+          "t": 35.5,
+          "dur": 0.45,
+          "note": 56,
+          "vel": 0.68
+        },
+        {
+          "t": 36.0,
+          "dur": 1.4,
+          "note": 45,
+          "vel": 0.82
+        },
+        {
+          "t": 37.5,
+          "dur": 0.5,
+          "note": 52,
+          "vel": 0.65
+        },
+        {
+          "t": 38.0,
+          "dur": 0.75,
+          "note": 52,
+          "vel": 0.72
+        },
+        {
+          "t": 39.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 39.5,
+          "dur": 0.45,
+          "note": 54,
+          "vel": 0.68
+        },
+        {
+          "t": 40.0,
+          "dur": 1.4,
+          "note": 43,
+          "vel": 0.82
+        },
+        {
+          "t": 41.5,
+          "dur": 0.5,
+          "note": 50,
+          "vel": 0.65
+        },
+        {
+          "t": 42.0,
+          "dur": 0.75,
+          "note": 50,
+          "vel": 0.72
+        },
+        {
+          "t": 43.0,
+          "dur": 0.45,
+          "note": 46,
+          "vel": 0.66
+        },
+        {
+          "t": 43.5,
+          "dur": 0.45,
+          "note": 47,
+          "vel": 0.68
+        },
+        {
+          "t": 44.0,
+          "dur": 1.4,
+          "note": 36,
+          "vel": 0.82
+        },
+        {
+          "t": 45.5,
+          "dur": 0.5,
+          "note": 43,
+          "vel": 0.65
+        },
+        {
+          "t": 46.0,
+          "dur": 0.75,
+          "note": 43,
+          "vel": 0.72
+        },
+        {
+          "t": 47.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 47.5,
+          "dur": 0.45,
+          "note": 44,
+          "vel": 0.68
+        },
+        {
+          "t": 48.0,
+          "dur": 1.4,
+          "note": 45,
+          "vel": 0.82
+        },
+        {
+          "t": 49.5,
+          "dur": 0.5,
+          "note": 52,
+          "vel": 0.65
+        },
+        {
+          "t": 50.0,
+          "dur": 0.75,
+          "note": 52,
+          "vel": 0.72
+        },
+        {
+          "t": 51.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 51.5,
+          "dur": 0.45,
+          "note": 49,
+          "vel": 0.68
+        },
+        {
+          "t": 52.0,
+          "dur": 1.4,
+          "note": 38,
+          "vel": 0.82
+        },
+        {
+          "t": 53.5,
+          "dur": 0.5,
+          "note": 45,
+          "vel": 0.65
+        },
+        {
+          "t": 54.0,
+          "dur": 0.75,
+          "note": 45,
+          "vel": 0.72
+        },
+        {
+          "t": 55.0,
+          "dur": 0.45,
+          "note": 41,
+          "vel": 0.66
+        },
+        {
+          "t": 55.5,
+          "dur": 0.45,
+          "note": 42,
+          "vel": 0.68
+        },
+        {
+          "t": 56.0,
+          "dur": 1.4,
+          "note": 43,
+          "vel": 0.82
+        },
+        {
+          "t": 57.5,
+          "dur": 0.5,
+          "note": 50,
+          "vel": 0.65
+        },
+        {
+          "t": 58.0,
+          "dur": 0.75,
+          "note": 50,
+          "vel": 0.72
+        },
+        {
+          "t": 59.0,
+          "dur": 0.45,
+          "note": 46,
+          "vel": 0.66
+        },
+        {
+          "t": 59.5,
+          "dur": 0.45,
+          "note": 47,
+          "vel": 0.68
+        },
+        {
+          "t": 60.0,
+          "dur": 1.4,
+          "note": 36,
+          "vel": 0.82
+        },
+        {
+          "t": 61.5,
+          "dur": 0.5,
+          "note": 43,
+          "vel": 0.65
+        },
+        {
+          "t": 62.0,
+          "dur": 0.75,
+          "note": 43,
+          "vel": 0.72
+        },
+        {
+          "t": 63.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 63.5,
+          "dur": 0.45,
+          "note": 45,
+          "vel": 0.68
+        },
+        {
+          "t": 64.0,
+          "dur": 1.4,
+          "note": 46,
+          "vel": 0.82
+        },
+        {
+          "t": 65.5,
+          "dur": 0.5,
+          "note": 53,
+          "vel": 0.65
+        },
+        {
+          "t": 66.0,
+          "dur": 0.75,
+          "note": 53,
+          "vel": 0.72
+        },
+        {
+          "t": 67.0,
+          "dur": 0.45,
+          "note": 49,
+          "vel": 0.66
+        },
+        {
+          "t": 67.5,
+          "dur": 0.45,
+          "note": 56,
+          "vel": 0.68
+        },
+        {
+          "t": 68.0,
+          "dur": 1.4,
+          "note": 45,
+          "vel": 0.82
+        },
+        {
+          "t": 69.5,
+          "dur": 0.5,
+          "note": 52,
+          "vel": 0.65
+        },
+        {
+          "t": 70.0,
+          "dur": 0.75,
+          "note": 52,
+          "vel": 0.72
+        },
+        {
+          "t": 71.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 71.5,
+          "dur": 0.45,
+          "note": 54,
+          "vel": 0.68
+        },
+        {
+          "t": 72.0,
+          "dur": 1.4,
+          "note": 43,
+          "vel": 0.82
+        },
+        {
+          "t": 73.5,
+          "dur": 0.5,
+          "note": 50,
+          "vel": 0.65
+        },
+        {
+          "t": 74.0,
+          "dur": 0.75,
+          "note": 50,
+          "vel": 0.72
+        },
+        {
+          "t": 75.0,
+          "dur": 0.45,
+          "note": 46,
+          "vel": 0.66
+        },
+        {
+          "t": 75.5,
+          "dur": 0.45,
+          "note": 47,
+          "vel": 0.68
+        },
+        {
+          "t": 76.0,
+          "dur": 1.4,
+          "note": 36,
+          "vel": 0.82
+        },
+        {
+          "t": 77.5,
+          "dur": 0.5,
+          "note": 43,
+          "vel": 0.65
+        },
+        {
+          "t": 78.0,
+          "dur": 0.75,
+          "note": 43,
+          "vel": 0.72
+        },
+        {
+          "t": 79.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 79.5,
+          "dur": 0.45,
+          "note": 45,
+          "vel": 0.68
+        },
+        {
+          "t": 80.0,
+          "dur": 1.4,
+          "note": 46,
+          "vel": 0.82
+        },
+        {
+          "t": 81.5,
+          "dur": 0.5,
+          "note": 53,
+          "vel": 0.65
+        },
+        {
+          "t": 82.0,
+          "dur": 0.75,
+          "note": 53,
+          "vel": 0.72
+        },
+        {
+          "t": 83.0,
+          "dur": 0.45,
+          "note": 49,
+          "vel": 0.66
+        },
+        {
+          "t": 83.5,
+          "dur": 0.45,
+          "note": 56,
+          "vel": 0.68
+        },
+        {
+          "t": 84.0,
+          "dur": 1.4,
+          "note": 45,
+          "vel": 0.82
+        },
+        {
+          "t": 85.5,
+          "dur": 0.5,
+          "note": 52,
+          "vel": 0.65
+        },
+        {
+          "t": 86.0,
+          "dur": 0.75,
+          "note": 52,
+          "vel": 0.72
+        },
+        {
+          "t": 87.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 87.5,
+          "dur": 0.45,
+          "note": 54,
+          "vel": 0.68
+        },
+        {
+          "t": 88.0,
+          "dur": 1.4,
+          "note": 43,
+          "vel": 0.82
+        },
+        {
+          "t": 89.5,
+          "dur": 0.5,
+          "note": 50,
+          "vel": 0.65
+        },
+        {
+          "t": 90.0,
+          "dur": 0.75,
+          "note": 50,
+          "vel": 0.72
+        },
+        {
+          "t": 91.0,
+          "dur": 0.45,
+          "note": 46,
+          "vel": 0.66
+        },
+        {
+          "t": 91.5,
+          "dur": 0.45,
+          "note": 47,
+          "vel": 0.68
+        },
+        {
+          "t": 92.0,
+          "dur": 1.4,
+          "note": 36,
+          "vel": 0.82
+        },
+        {
+          "t": 93.5,
+          "dur": 0.5,
+          "note": 43,
+          "vel": 0.65
+        },
+        {
+          "t": 94.0,
+          "dur": 0.75,
+          "note": 43,
+          "vel": 0.72
+        },
+        {
+          "t": 95.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 95.5,
+          "dur": 0.45,
+          "note": 45,
+          "vel": 0.68
+        },
+        {
+          "t": 96.0,
+          "dur": 1.4,
+          "note": 46,
+          "vel": 0.82
+        },
+        {
+          "t": 97.5,
+          "dur": 0.5,
+          "note": 53,
+          "vel": 0.65
+        },
+        {
+          "t": 98.0,
+          "dur": 0.75,
+          "note": 53,
+          "vel": 0.72
+        },
+        {
+          "t": 99.0,
+          "dur": 0.45,
+          "note": 49,
+          "vel": 0.66
+        },
+        {
+          "t": 99.5,
+          "dur": 0.45,
+          "note": 56,
+          "vel": 0.68
+        },
+        {
+          "t": 100.0,
+          "dur": 1.4,
+          "note": 45,
+          "vel": 0.82
+        },
+        {
+          "t": 101.5,
+          "dur": 0.5,
+          "note": 52,
+          "vel": 0.65
+        },
+        {
+          "t": 102.0,
+          "dur": 0.75,
+          "note": 52,
+          "vel": 0.72
+        },
+        {
+          "t": 103.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 103.5,
+          "dur": 0.45,
+          "note": 54,
+          "vel": 0.68
+        },
+        {
+          "t": 104.0,
+          "dur": 1.4,
+          "note": 43,
+          "vel": 0.82
+        },
+        {
+          "t": 105.5,
+          "dur": 0.5,
+          "note": 50,
+          "vel": 0.65
+        },
+        {
+          "t": 106.0,
+          "dur": 0.75,
+          "note": 50,
+          "vel": 0.72
+        },
+        {
+          "t": 107.0,
+          "dur": 0.45,
+          "note": 46,
+          "vel": 0.66
+        },
+        {
+          "t": 107.5,
+          "dur": 0.45,
+          "note": 47,
+          "vel": 0.68
+        },
+        {
+          "t": 108.0,
+          "dur": 1.4,
+          "note": 36,
+          "vel": 0.82
+        },
+        {
+          "t": 109.5,
+          "dur": 0.5,
+          "note": 43,
+          "vel": 0.65
+        },
+        {
+          "t": 110.0,
+          "dur": 0.75,
+          "note": 43,
+          "vel": 0.72
+        },
+        {
+          "t": 111.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 111.5,
+          "dur": 0.45,
+          "note": 44,
+          "vel": 0.68
+        },
+        {
+          "t": 112.0,
+          "dur": 1.4,
+          "note": 45,
+          "vel": 0.82
+        },
+        {
+          "t": 113.5,
+          "dur": 0.5,
+          "note": 52,
+          "vel": 0.65
+        },
+        {
+          "t": 114.0,
+          "dur": 0.75,
+          "note": 52,
+          "vel": 0.72
+        },
+        {
+          "t": 115.0,
+          "dur": 0.45,
+          "note": 48,
+          "vel": 0.66
+        },
+        {
+          "t": 115.5,
+          "dur": 0.45,
+          "note": 49,
+          "vel": 0.68
+        },
+        {
+          "t": 116.0,
+          "dur": 1.4,
+          "note": 38,
+          "vel": 0.82
+        },
+        {
+          "t": 117.5,
+          "dur": 0.5,
+          "note": 45,
+          "vel": 0.65
+        },
+        {
+          "t": 118.0,
+          "dur": 0.75,
+          "note": 45,
+          "vel": 0.72
+        },
+        {
+          "t": 119.0,
+          "dur": 0.45,
+          "note": 41,
+          "vel": 0.66
+        },
+        {
+          "t": 119.5,
+          "dur": 0.45,
+          "note": 45,
+          "vel": 0.68
+        },
+        {
+          "t": 120.0,
+          "dur": 1.4,
+          "note": 46,
+          "vel": 0.82
+        },
+        {
+          "t": 121.5,
+          "dur": 0.5,
+          "note": 53,
+          "vel": 0.65
+        },
+        {
+          "t": 122.0,
+          "dur": 0.75,
+          "note": 53,
+          "vel": 0.72
+        },
+        {
+          "t": 123.0,
+          "dur": 0.45,
+          "note": 49,
+          "vel": 0.66
+        },
+        {
+          "t": 123.5,
+          "dur": 0.45,
+          "note": 52,
+          "vel": 0.68
+        },
+        {
+          "t": 120.0,
+          "dur": 3.5,
+          "note": "Bb1",
+          "vel": 0.7
+        },
+        {
+          "t": 124.0,
+          "dur": 7.0,
+          "note": "F1",
+          "vel": 0.72
+        }
+      ]
+    },
+    {
+      "name": "中音萨克斯 · 主旋律",
+      "instrument": "sax.alto",
+      "gain_db": -0.5,
+      "pan": 0.06,
+      "reverb": 0.3,
+      "chorus": 0.1,
+      "delay": 0.12,
+      "swing": 0.35,
+      "humanize": 0.08,
+      "notes": [
+        {
+          "t": 16.5,
+          "dur": 1.2,
+          "note": "D5",
+          "vel": 0.78
+        },
+        {
+          "t": 17.75,
+          "dur": 0.5,
+          "note": "F5",
+          "vel": 0.76
+        },
+        {
+          "t": 18.25,
+          "dur": 1.5,
+          "note": "A5",
+          "vibrato": 0.5,
+          "vel": 0.82
+        },
+        {
+          "t": 20.0,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.78
+        },
+        {
+          "t": 20.5,
+          "dur": 1.4,
+          "note": "E5",
+          "vibrato": 0.4,
+          "vel": 0.8
+        },
+        {
+          "t": 22.0,
+          "dur": 1.0,
+          "note": "C5",
+          "vel": 0.75
+        },
+        {
+          "t": 24.5,
+          "dur": 0.5,
+          "note": "A4",
+          "vel": 0.72
+        },
+        {
+          "t": 25.0,
+          "dur": 1.5,
+          "note": "D5",
+          "vibrato": 0.35,
+          "vel": 0.8
+        },
+        {
+          "t": 26.5,
+          "dur": 0.5,
+          "note": "F5",
+          "vel": 0.78
+        },
+        {
+          "t": 27.0,
+          "dur": 1.0,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 28.0,
+          "dur": 0.75,
+          "note": "E5",
+          "vel": 0.8
+        },
+        {
+          "t": 28.75,
+          "dur": 0.5,
+          "note": "Db5",
+          "vel": 0.78
+        },
+        {
+          "t": 29.25,
+          "dur": 1.5,
+          "note": "C5",
+          "vibrato": 0.45,
+          "vel": 0.8
+        },
+        {
+          "t": 32.0,
+          "dur": 1.0,
+          "note": "C5",
+          "vel": 0.78
+        },
+        {
+          "t": 33.0,
+          "dur": 0.5,
+          "note": "E5",
+          "vel": 0.76
+        },
+        {
+          "t": 33.5,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 34.0,
+          "dur": 2.0,
+          "note": "A5",
+          "vibrato": 0.5,
+          "vel": 0.85
+        },
+        {
+          "t": 36.0,
+          "dur": 1.5,
+          "note": "F5",
+          "vibrato": 0.4,
+          "vel": 0.84
+        },
+        {
+          "t": 37.5,
+          "dur": 0.5,
+          "note": "E5",
+          "vel": 0.76
+        },
+        {
+          "t": 38.0,
+          "dur": 1.0,
+          "note": "D5",
+          "vel": 0.78
+        },
+        {
+          "t": 39.0,
+          "dur": 1.0,
+          "note": "C5",
+          "vel": 0.74
+        },
+        {
+          "t": 40.5,
+          "dur": 0.5,
+          "note": "D5",
+          "vel": 0.75
+        },
+        {
+          "t": 41.0,
+          "dur": 1.0,
+          "note": "F5",
+          "vel": 0.82
+        },
+        {
+          "t": 42.0,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 42.5,
+          "dur": 1.0,
+          "note": "A5",
+          "vibrato": 0.3,
+          "vel": 0.84
+        },
+        {
+          "t": 44.0,
+          "dur": 0.75,
+          "note": "A5",
+          "vel": 0.84
+        },
+        {
+          "t": 44.75,
+          "dur": 0.25,
+          "note": "G5",
+          "vel": 0.78
+        },
+        {
+          "t": 45.0,
+          "dur": 0.5,
+          "note": "E5",
+          "vel": 0.78
+        },
+        {
+          "t": 45.5,
+          "dur": 0.5,
+          "note": "D5",
+          "vel": 0.76
+        },
+        {
+          "t": 46.0,
+          "dur": 1.5,
+          "note": "C5",
+          "vibrato": 0.5,
+          "vel": 0.82
+        },
+        {
+          "t": 52.5,
+          "dur": 1.2,
+          "note": "F5",
+          "vel": 0.82
+        },
+        {
+          "t": 53.75,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 54.25,
+          "dur": 1.5,
+          "note": "A5",
+          "vibrato": 0.5,
+          "vel": 0.86
+        },
+        {
+          "t": 56.0,
+          "dur": 0.75,
+          "note": "Bb5",
+          "vel": 0.86
+        },
+        {
+          "t": 56.75,
+          "dur": 0.25,
+          "note": "A5",
+          "vel": 0.8
+        },
+        {
+          "t": 57.0,
+          "dur": 1.0,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 58.0,
+          "dur": 1.0,
+          "note": "E5",
+          "vibrato": 0.35,
+          "vel": 0.78
+        },
+        {
+          "t": 60.5,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 61.0,
+          "dur": 1.5,
+          "note": "A5",
+          "vibrato": 0.45,
+          "vel": 0.85
+        },
+        {
+          "t": 62.5,
+          "dur": 0.5,
+          "note": "C6",
+          "vel": 0.88
+        },
+        {
+          "t": 63.0,
+          "dur": 1.0,
+          "note": "Bb5",
+          "vel": 0.84
+        },
+        {
+          "t": 64.0,
+          "dur": 1.0,
+          "note": "G5",
+          "vel": 0.82
+        },
+        {
+          "t": 65.0,
+          "dur": 0.5,
+          "note": "E5",
+          "vel": 0.78
+        },
+        {
+          "t": 65.5,
+          "dur": 2.0,
+          "note": "C5",
+          "vibrato": 0.5,
+          "vel": 0.82
+        },
+        {
+          "t": 68.0,
+          "dur": 1.5,
+          "note": "F5",
+          "vibrato": 0.45,
+          "vel": 0.86
+        },
+        {
+          "t": 69.5,
+          "dur": 0.5,
+          "note": "E5",
+          "vel": 0.8
+        },
+        {
+          "t": 70.0,
+          "dur": 1.0,
+          "note": "C5",
+          "vel": 0.78
+        },
+        {
+          "t": 71.0,
+          "dur": 1.0,
+          "note": "D5",
+          "vel": 0.76
+        },
+        {
+          "t": 72.5,
+          "dur": 0.5,
+          "note": "D5",
+          "vel": 0.78
+        },
+        {
+          "t": 73.0,
+          "dur": 1.0,
+          "note": "F5",
+          "vel": 0.85
+        },
+        {
+          "t": 74.0,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.84
+        },
+        {
+          "t": 74.5,
+          "dur": 1.0,
+          "note": "A5",
+          "vel": 0.86
+        },
+        {
+          "t": 76.0,
+          "dur": 1.0,
+          "note": "Bb5",
+          "vibrato": 0.35,
+          "vel": 0.88
+        },
+        {
+          "t": 77.0,
+          "dur": 0.5,
+          "note": "A5",
+          "vel": 0.82
+        },
+        {
+          "t": 77.5,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 78.0,
+          "dur": 1.5,
+          "note": "E5",
+          "vibrato": 0.55,
+          "vel": 0.82
+        },
+        {
+          "t": 96.5,
+          "dur": 1.2,
+          "note": "D5",
+          "vel": 0.8
+        },
+        {
+          "t": 97.75,
+          "dur": 0.5,
+          "note": "F5",
+          "vel": 0.8
+        },
+        {
+          "t": 98.25,
+          "dur": 1.5,
+          "note": "A5",
+          "vibrato": 0.5,
+          "vel": 0.85
+        },
+        {
+          "t": 100.0,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 100.5,
+          "dur": 1.4,
+          "note": "E5",
+          "vibrato": 0.4,
+          "vel": 0.82
+        },
+        {
+          "t": 102.0,
+          "dur": 1.0,
+          "note": "C5",
+          "vel": 0.78
+        },
+        {
+          "t": 104.5,
+          "dur": 0.5,
+          "note": "A4",
+          "vel": 0.74
+        },
+        {
+          "t": 105.0,
+          "dur": 1.5,
+          "note": "D5",
+          "vibrato": 0.4,
+          "vel": 0.82
+        },
+        {
+          "t": 106.5,
+          "dur": 0.5,
+          "note": "F5",
+          "vel": 0.8
+        },
+        {
+          "t": 107.0,
+          "dur": 1.0,
+          "note": "G5",
+          "vel": 0.82
+        },
+        {
+          "t": 108.0,
+          "dur": 0.75,
+          "note": "E5",
+          "vel": 0.8
+        },
+        {
+          "t": 108.75,
+          "dur": 0.5,
+          "note": "Db5",
+          "vel": 0.78
+        },
+        {
+          "t": 109.25,
+          "dur": 1.5,
+          "note": "C5",
+          "vibrato": 0.4,
+          "vel": 0.8
+        },
+        {
+          "t": 112.0,
+          "dur": 1.0,
+          "note": "C5",
+          "vel": 0.78
+        },
+        {
+          "t": 113.0,
+          "dur": 0.5,
+          "note": "E5",
+          "vel": 0.76
+        },
+        {
+          "t": 113.5,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.78
+        },
+        {
+          "t": 114.0,
+          "dur": 1.5,
+          "note": "A5",
+          "vibrato": 0.4,
+          "vel": 0.82
+        },
+        {
+          "t": 116.0,
+          "dur": 1.0,
+          "note": "D5",
+          "vel": 0.78
+        },
+        {
+          "t": 117.0,
+          "dur": 0.5,
+          "note": "C5",
+          "vel": 0.75
+        },
+        {
+          "t": 117.5,
+          "dur": 0.5,
+          "note": "Bb4",
+          "vel": 0.74
+        },
+        {
+          "t": 118.0,
+          "dur": 1.0,
+          "note": "C5",
+          "vel": 0.8
+        },
+        {
+          "t": 120.0,
+          "dur": 0.75,
+          "note": "A5",
+          "vel": 0.84
+        },
+        {
+          "t": 120.75,
+          "dur": 0.5,
+          "note": "G5",
+          "vel": 0.8
+        },
+        {
+          "t": 121.25,
+          "dur": 0.75,
+          "note": "F5",
+          "vel": 0.82
+        },
+        {
+          "t": 124.0,
+          "dur": 6.5,
+          "note": "F5",
+          "vibrato": 0.45,
+          "vel": 0.82
+        }
+      ]
+    },
+    {
+      "name": "颤音琴 · 回声应答",
+      "instrument": "vibraphone",
+      "gain_db": -3.0,
+      "pan": -0.32,
+      "reverb": 0.38,
+      "delay": 0.3,
+      "notes": [
+        {
+          "t": 4.0,
+          "dur": 2,
+          "note": "D5",
+          "vel": 0.5
+        },
+        {
+          "t": 7.0,
+          "dur": 1,
+          "note": "C5",
+          "vel": 0.48
+        },
+        {
+          "t": 10.0,
+          "dur": 2,
+          "note": "A4",
+          "vel": 0.5
+        },
+        {
+          "t": 14.0,
+          "dur": 2,
+          "note": "Bb4",
+          "vel": 0.5
+        },
+        {
+          "t": 30.75,
+          "dur": 1.2,
+          "note": "D5",
+          "vel": 0.5
+        },
+        {
+          "t": 31.5,
+          "dur": 0.5,
+          "note": "C5",
+          "vel": 0.45
+        },
+        {
+          "t": 47.75,
+          "dur": 1.2,
+          "note": "G5",
+          "vel": 0.52
+        },
+        {
+          "t": 48.75,
+          "dur": 1.0,
+          "note": "F5",
+          "vel": 0.48
+        },
+        {
+          "t": 67.75,
+          "dur": 1.0,
+          "note": "C6",
+          "vel": 0.5
+        },
+        {
+          "t": 79.75,
+          "dur": 2.0,
+          "note": "D5",
+          "vel": 0.5
+        },
+        {
+          "t": 80.0,
+          "dur": 1.0,
+          "note": 70,
+          "vel": 0.62
+        },
+        {
+          "t": 81.0,
+          "dur": 0.5,
+          "note": 74,
+          "vel": 0.62
+        },
+        {
+          "t": 81.5,
+          "dur": 0.5,
+          "note": 77,
+          "vel": 0.62
+        },
+        {
+          "t": 82.0,
+          "dur": 1.5,
+          "note": 81,
+          "vel": 0.62
+        },
+        {
+          "t": 83.5,
+          "dur": 0.5,
+          "note": 77,
+          "vel": 0.62
+        },
+        {
+          "t": 84.0,
+          "dur": 1.0,
+          "note": 76,
+          "vel": 0.62
+        },
+        {
+          "t": 85.0,
+          "dur": 1.0,
+          "note": 72,
+          "vel": 0.62
+        },
+        {
+          "t": 86.0,
+          "dur": 0.5,
+          "note": 76,
+          "vel": 0.62
+        },
+        {
+          "t": 86.5,
+          "dur": 1.5,
+          "note": 79,
+          "vel": 0.62
+        },
+        {
+          "t": 88.0,
+          "dur": 1.0,
+          "note": 81,
+          "vel": 0.62
+        },
+        {
+          "t": 89.0,
+          "dur": 0.5,
+          "note": 79,
+          "vel": 0.62
+        },
+        {
+          "t": 89.5,
+          "dur": 0.5,
+          "note": 77,
+          "vel": 0.62
+        },
+        {
+          "t": 90.0,
+          "dur": 2.0,
+          "note": 74,
+          "vel": 0.62
+        },
+        {
+          "t": 92.0,
+          "dur": 1.0,
+          "note": 67,
+          "vel": 0.62
+        },
+        {
+          "t": 93.0,
+          "dur": 1.0,
+          "note": 70,
+          "vel": 0.62
+        },
+        {
+          "t": 94.0,
+          "dur": 2.0,
+          "note": 72,
+          "vel": 0.62
+        }
+      ]
+    },
+    {
+      "name": "暖色氛围垫",
+      "instrument": "pad.warm",
+      "gain_db": -7.0,
+      "reverb": 0.5,
+      "sidechain": 0.35,
+      "chords": [
+        {
+          "t": 16.0,
+          "dur": 8.0,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 24.0,
+          "dur": 8.0,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 32.0,
+          "dur": 8.0,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 40.0,
+          "dur": 8.0,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 48.0,
+          "dur": 8.0,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 56.0,
+          "dur": 8.0,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 64.0,
+          "dur": 8.0,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 72.0,
+          "dur": 8.0,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 80.0,
+          "dur": 8.0,
+          "chord": "Bbmaj7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 88.0,
+          "dur": 8.0,
+          "chord": "Gm7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 96.0,
+          "dur": 8.0,
+          "chord": "Bbmaj9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 104.0,
+          "dur": 8.0,
+          "chord": "Gm9",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        },
+        {
+          "t": 112.0,
+          "dur": 8.0,
+          "chord": "Am7",
+          "voicing": "close",
+          "octave": 3,
+          "vel": 0.55
+        }
+      ]
+    }
+  ],
+  "style": "Lo-fi Jazzhop / Neo-Soul",
+  "master": {
+    "target_lufs": -15.0,
+    "vinyl_noise": 0.32,
+    "tape_saturation": 0.22,
+    "reverb_size": 0.66,
+    "delay_beats": 0.75,
+    "delay_feedback": 0.28,
+    "glue_compressor": 0.28,
+    "stereo_width": 1.02,
+    "fade_in": 1.0,
+    "fade_out": 5.0
+  },
+  "sections": [
+    {
+      "name": "Intro · 黑胶转动",
+      "bars": 4
+    },
+    {
+      "name": "Verse A · 点一杯拿铁",
+      "bars": 8
+    },
+    {
+      "name": "Verse B · 窗外落日",
+      "bars": 8
+    },
+    {
+      "name": "Bridge · 风铃与晚风",
+      "bars": 4
+    },
+    {
+      "name": "Outro · 打烊之前",
+      "bars": 8
+    }
+  ]
+}
