@@ -9,9 +9,15 @@
 - **双引擎音源**
   - **FluidSynth + SoundFont**：110+ 真实采样乐器预设（钢琴、电钢琴、弦乐、木管、铜管、贝斯、清音/失真吉他等）与 11 套鼓组（Standard、Rock、Jazz、Brush、TR-808、TR-909、Lo-fi、Cinematic 等），60+ 独立鼓件。
   - **内置物理建模 / 模拟合成引擎**（NumPy + SciPy + Numba）：Karplus-Strong 电吉他（支持推弦、滑音、揉弦、闷音、Power Chord Riff）、FM Rhodes、Supersaw、Reese、808 Sub、Choir Pad、合成鼓机等，**支持 10 种电吉他音箱模拟与箱体 IR**（clean / crunch / overdrive / high_gain / metal / djent / fuzz 等）。
+- **乐理与作曲大脑（含 HOYO-MiX 风格知识库）**
+  - **30+ 调式音阶**：大小调、教会调式（多利亚/弗里吉亚/利底亚/混合利底亚等）、五声与七声民族调式，以及都节调式 `miyako_bushi`、平调子 `hirajoshi`、琉球 `ryukyu`、岩户 `iwato`、希贾兹 `hijaz`、双和声 `double_harmonic`、和声大调 `harmonic_major`、吉普赛 `hungarian_minor`、利底亚属 `lydian_dominant` 等日本/中东/异域调式。
+  - **罗马数字和声**：支持副属和弦 `V/V` / `V/vi`、转位数字低音（`I6`、`IV64`、`V65`、`ii65`、`V43`、`V42`）、那不勒斯和弦 `N` / `N6`、半减七 `iiø7` 与小调导七正确根音；正确的升降号拼写（F 大调四级输出 `Bb` 而非 `A#`）。
+  - **作曲算法 API**：`colorize_chord` 色彩和弦升级（anime / lush / jazz）、24+ 命名进行库 `PROGRESSIONS`（日系王道 4536、小室进行、崩坏 3 式救赎进行 `hope_lift`、那不勒斯宿命进行等，支持中文别名查询）、`transpose_chord` 和弦移调、`counter_melody` 对位副旋律生成、6 种风格贝斯线生成（whole / root5 / octave / gallop / walking / tumbao）。
+  - `TrackBuilder` 新增 `.progression(...)`（支持命名进行/罗马数字/和弦符号与琶音器联动）与 `.bassline(...)` 方法。
+  - **HOYO-MiX 风格知识库**（`references/hoyomix.md`）：米哈游（原神/崩坏3/星穹铁道/绝区零）五大作曲心法、七国调式与配器映射、民族乐器替代音色表、纯音乐替代人声技巧、4 套已验证可运行的完整编曲代码配方。
 - **作曲与编曲工具链**
   - Python 编曲构建器（`Project` / `TrackBuilder`）或纯 JSON 乐谱双入口。
-  - 和弦符号解析（含 slash bass、九/十一/十三和弦、alter）、罗马数字级数与副属和弦、吉他可弹指法自动搜索、平滑声部连接、琶音器、Euclidean 节奏、动机变形。
+  - 和弦符号解析（含 slash bass、九/十一/十三和弦、alter）、吉他可弹指法自动搜索、平滑声部连接、琶音器、Euclidean 节奏、动机变形。
   - 鼓步进 DSL（`X x o + (` 与 `.` 休止）、16 分网格 swing、可复现人性化力度、延音踏板 CC64、MIDI 弯音轮。
   - 变速 `TempoMap`（线性渐变速积分），保证 SF2 采样音源、合成音源、MIDI 与音频精确对齐。
 - **混音与母带**
@@ -52,8 +58,9 @@ python3 ~/.codebuddy/skills/ai-music-studio/scripts/music_studio.py env
 
 在支持技能的对话里直接说，例如：
 
+- 「来一首原神璃月风格的国风史诗战斗纯音乐，二胡和竹笛对话，高潮加电吉他」
+- 「写一首崩坏 3 风格的催泪钢琴摇滚纯音乐，先钢琴独白最后升调爆发」
 - 「来一首 145 BPM 的金属纯音乐，双踩密集一点，电吉他带 breakdown 和推弦 solo」
-- 「用钢琴和大提琴写一段雨夜氛围纯音乐，3 分钟左右，导出 WAV 和分轨」
 - 「把这个 `score.mid` 改编成 Lo-fi 爵士，用 Rhodes 和 Brush 鼓组重新混音」
 
 ### 方式二：命令行直接调用
@@ -67,9 +74,9 @@ python3 scripts/music_studio.py instruments --amps
 python3 scripts/music_studio.py validate song.json
 python3 scripts/music_studio.py render song.json --stems --formats mp3,wav
 
-# 渲染内置示范模板：neon_rain / lofi_cafe / starlit_piano
+# 渲染内置示范模板：liyue_crimson_thunder / neon_rain / lofi_cafe / starlit_piano
 python3 scripts/music_studio.py demo --list
-python3 scripts/music_studio.py demo --style neon_rain
+python3 scripts/music_studio.py demo --style liyue_crimson_thunder
 
 # 导入外部 MIDI 改编
 python3 scripts/music_studio.py import-midi input.mid --out score.json
@@ -87,12 +94,12 @@ ai-music-studio/
 │   ├── music_studio.py       # CLI 主入口（render / validate / analyze / instruments / demo / import-midi / env）
 │   ├── install_deps.sh       # 跨平台依赖安装脚本
 │   └── studio/               # 核心库
-│       ├── theory.py         # 乐理、和弦、罗马数字、吉他指法、动机变形
+│       ├── theory.py         # 乐理引擎：30+ 调式、罗马数字转位/副属、色彩和弦、进行库、对位与贝斯生成
 │       ├── presets.py        # 110+ 乐器预设、鼓件映射、鼓组与 10 种音箱模型
 │       ├── synth.py          # 物理建模与模拟合成引擎、合成鼓机
 │       ├── fx.py             # EQ、音箱 IR、延迟混响、压缩、侧链、LUFS 与限幅母带
 │       ├── compiler.py       # 乐谱编译、鼓 DSL 展开、TempoMap 变速对齐
-│       ├── compose.py        # Python 编曲构建器 Project / TrackBuilder
+│       ├── compose.py        # Python 编曲构建器 Project / TrackBuilder（含 progression / bassline）
 │       ├── midi_io.py        # 多轨 SMF MIDI 读写与弯音轮
 │       ├── renderer.py       # 并行多轨渲染、效果链、混音母带与导出
 │       ├── analyze.py        # 乐谱检查与混音音频诊断
@@ -100,13 +107,17 @@ ai-music-studio/
 ├── references/
 │   ├── schema.md             # JSON 乐谱字段与时间/音高规则详解
 │   ├── instruments.md        # 全部乐器、别名、鼓件、鼓组与音箱模型对照表
-│   └── styles.md             # 12 种曲风（摇滚/金属/Synthwave/Lo-fi/爵士/管弦等）编曲配方
-├── templates/                # 三首完整编曲 JSON 模板
+│   ├── styles.md             # 12 种曲风（摇滚/金属/Synthwave/Lo-fi/爵士/管弦等）编曲配方
+│   ├── theory.md             # 实战乐理手册（和声功能、调式性格、色彩和弦、离调转调、复合拍防错位指南）
+│   └── hoyomix.md            # HOYO-MiX（米哈游系游戏音乐）风格拆解与 4 套完整编曲配方代码
+├── templates/                # 四首完整编曲 JSON 模板
+│   ├── liyue_crimson_thunder.json  # 《赤霄惊雷》：HOYO-MiX 式国风史诗战斗（BPM 132，18 轨，二胡叠失真吉他）
 │   ├── neon_rain.json        # 《霓虹雨夜》：Synthwave × Melodic Rock（BPM 116，14 轨，含推弦吉他 Solo）
 │   ├── lofi_cafe.json        # 《落日喫茶店》：Lo-fi Jazz（BPM 78，黑胶脏鼓 + Rhodes + 萨克斯）
 │   └── starlit_piano.json    # 《星轨夜曲》：新古典钢琴（BPM 70，左右手钢琴 + 弦乐 + 大提琴）
 └── tests/
-    └── test_studio.py        # 12 项单元与集成测试
+    ├── test_studio.py        # 核心管线单元与集成测试
+    └── test_theory_hoyomix.py # 新增乐理引擎与 HOYO-MiX 进行/调式测试
 ```
 
 ## 运行测试

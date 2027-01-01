@@ -19,7 +19,7 @@
 | `artist` | string | `"AI Music Studio"` | 署名 |
 | `bpm` | number | 120 | 基础速度（范围建议 40–240） |
 | `time_signature` | [int, int] | `[4, 4]` | 拍号，如 `[3, 4]`、`[6, 8]`、`[5, 4]` |
-| `key` | string | `"C major"` | 调式，如 `"D minor"`, `"F major"`, `"C dorian"`, `"A minor_pentatonic"`；用于罗马数字和弦解析与调内检查 |
+| `key` | string | `"C major"` | 调式，如 `"D minor"`, `"F major"`, `"C dorian"`, `"A minor_pentatonic"`, `"D miyako_bushi"`（都节）, `"E hijaz"`（希贾兹）, `"C harmonic_major"`, `"C double_harmonic"`, `"C lydian_dominant"` 等；完整列表见 `references/theory.md` 或 `studio.theory.SCALE_INTERVALS`；用于罗马数字和弦解析与调内检查 |
 | `sample_rate` | int | 44100 | 44100 或 48000 |
 | `seed` | int | 42 | 随机种子，固定后 humanize/微差可复现 |
 | `tempo_map` | array | 无 | 变速表，如 `[{"t": 64, "bpm": 140}, {"t": 96, "bpm": 70}]`（`t` 为拍位，也支持 `"bar": 17`）。音频与 MIDI 均自动按变速表精确对齐。加 `"ramp": true` 表示从前一个速度线性渐变到此速度（可做 ritardando 渐慢） |
@@ -107,7 +107,8 @@
 ]
 ```
 - **字符串简写自动顺序排列**：`"chords": ["Dm9", "Bbmaj7", "Fmaj7", "C"]`（或混写 `{"chord":...}` 省略 `t`）会按 `dur` 依次自动往后排拍位（从 0 或上一项结束处开始）；写了显式 `"t"` 的项则跳到指定拍位并从那里继续排。这让纯 JSON 写和弦进行也非常干净！
-- 罗马数字规则：大写为大三和弦性质（`V` 在 minor 调里是大三和弦 A，构成完美属功能），小写为小三和弦（`i`、`iv`）；无升降号的小调级数按自然小调音阶取根音（`VI` 在 D 小调 = Bb），带 `b`/`#` 前缀时相对平行大调级数升降（所以 `bVI` 和 `VI` 在 D 小调都是 Bb，两种写法都不会错！）。支持 `iiø7`、`dim7`/`°7` 用后缀 `dim7`、以及离调副属和弦 `V/V`。
+- 罗马数字规则：大写为大三和弦性质（`V` 在 minor 调里是大三和弦 A，构成完美属功能），小写为小三和弦（`i`、`iv`）；无升降号的小调级数按自然小调音阶取根音（`VI` 在 D 小调 = Bb），带 `b`/`#` 前缀时相对平行大调级数升降（所以 `bVI` 和 `VI` 在 D 小调都是 Bb，两种写法都不会错！）。支持 `iiø7`（自动写成 DAW 友好的 `m7b5` 后缀）、`dim7`/`°7`、离调副属和弦 `V/V` / `V/vi`。
+  - **进阶支持**：转位数字低音（`"I6"`=第一转位如 `C/E`、`"IV64"`=第二转位、`"ii65"`/`"V65"`/`"V43"`/`"V42"` 七和弦转位；注意罗马数字后的 `6` 表示第一转位，想要六和弦请直接写和弦符号 `"C6"`）、那不勒斯和弦 `"N"`/`"N6"`、小调导七正确根音（`"viiø7"` 在 D 小调 = `C#m7b5`）。更多详见 `references/theory.md`。
 - 吉他指法：写 `"voicing": "guitar"`（可加 `"position": 5`, `"style": "full"|"power"`），会用真人指板约束搜索和弦形状（跨度 ≤4 品，必含根音与三音），比随手堆音更像真人弹的吉他。
 
 ### 3.3 `drums`：步进鼓谱 DSL（最推荐写鼓的方式）

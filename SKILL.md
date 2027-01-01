@@ -1,6 +1,6 @@
 ---
 name: ai-music-studio
-description: "创作、编曲、混音并渲染纯音乐（Instrumental，无人声）。当用户想作曲、写纯音乐、做配乐/BGM/片头/游戏音乐，或指定架子鼓、钢琴、电吉他、贝斯、萨克斯、弦乐、合成器等乐器音色制作音乐时使用。提供 110+ 音色预设、11 套鼓组、9 种电吉他音箱模拟（含 IR 箱体）、物理建模推弦拨弦与 SoundFont 采样双引擎、MIDI 导入导出、母带 LUFS 响度归一化与音频诊断、可视化钢琴卷帘播放器。导出 WAV/MP3/FLAC/多轨 MIDI/分轨 stems。"
+description: "创作、编曲、混音并渲染纯音乐（Instrumental，无人声）。当用户想作曲、写纯音乐、做配乐/BGM/片头/游戏音乐，或指定架子鼓、钢琴、电吉他、贝斯、萨克斯、弦乐、合成器等乐器音色制作音乐时使用。内置进阶乐理和声引擎（罗马数字/转位/副属/借和弦/民族与教会调式）与 HOYO-MiX（原神/崩坏3/星穹铁道/绝区零）风格作曲编曲知识库；110+ 音色预设、11 套鼓组、9 种电吉他音箱模拟（含 IR 箱体）、物理建模推弦拨弦与 SoundFont 采样双引擎、MIDI 导入导出、母带 LUFS 响度归一化与音频诊断、可视化钢琴卷帘播放器。导出 WAV/MP3/FLAC/多轨 MIDI/分轨 stems。"
 ---
 
 # AI Music Studio — 纯音乐作曲与制作人技能
@@ -14,6 +14,8 @@ description: "创作、编曲、混音并渲染纯音乐（Instrumental，无人
   - **SoundFont 采样音源**（自动检测 FluidSynth + `.sf2`，已预装 FluidR3 GM）：钢琴、木/电吉他、弦乐、铜管、原声鼓等真实采样。
   - **内置物理建模与模拟合成器**（numpy/scipy/numba 驱动，零外部音源也能跑）：Karplus-Strong 拨弦（支持推弦 `bend`、滑音 `slide_to`、揉弦 `vibrato`）、FM 电钢琴、模拟四极滤波合成 Lead、Supersaw、Reese 贝斯、808 Sub、Lo-fi 合成鼓组。
 - **专业混音与母带**：9 种带 2x 过采样非线性前级 + 箱体脉冲响应（Cab IR）的音箱模拟、参量 EQ、合唱、附点八分乒乓延迟、Freeverb 风格共享厅堂混响、轨道压缩、底鼓触发侧链闪避（`sidechain`）、磁带饱和、ITU-R BS.1770-4 响度（LUFS）测量与归一化、前瞻真峰值限幅（默认 -1.0 dBTP）。
+- **乐理与作曲大脑**：原生乐理引擎支持 30+ 调式音阶（含都节、平调子、琉球、希贾兹、双和声、和声大调、利底亚属、吉普赛等日本/中东/民族调式）、罗马数字（含转位 `I6`/`V65`/`ii65`、副属 `V/V`、那不勒斯 `N6`）、和弦色彩升级（`colorize_chord`）、24+ 命名和声进行库（`PROGRESSIONS`）、贝斯线自动生成（`bassline` 支持 walking/octave/gallop/tumbao）、对位副旋律（`counter_melody`）与和弦移调（`transpose_chord`）。
+- **HOYO-MiX 与进阶风格知识库**：`references/hoyomix.md`（米哈游音乐五大创作心法、七国调式与民族乐器替代映射、纯音乐替代人声技巧、崩 3/星铁/绝区零配方及 4 套已验证可运行代码）；`references/theory.md`（和声功能、色彩和弦、调式性格、离调转调、旋律对位、复合拍防错位指南与乐理 API）。
 - **双向 MIDI**：导出多轨 `.mid`（含力度、弯音轮、延音踏板、变速 Tempo Map、10 通道鼓组与 bank 选择），也能把外部 MIDI 转成可编辑乐谱 JSON 进行改编、换音色、重混音。
 
 ## 二、标准工作流（重要：按这个流程做）
@@ -25,6 +27,8 @@ description: "创作、编曲、混音并渲染纯音乐（Instrumental，无人
    如果 `sf2_ready: false` 但想要采样音色，运行 `bash <技能目录>/scripts/install_deps.sh` 安装 FluidSynth 与 GM SoundFont；装不上也没关系，内置合成引擎可以直接出完整作品。
 2. **先听现成 Demo 或直接出活**：用户只想快速听效果时，直接渲染内置曲谱模板（见下方第五节），不需要从零写。
 3. **作曲与编曲**：根据用户指定的风格、情绪、时长或乐器要求创作。用户没给细节时**自己做主**（别反问一堆问题），选择合适 BPM、调式与段落结构（建议 40 秒～2 分钟的完整多段式作品，避免 8 秒碎片）。
+   - **写之前先定四件事**：① 核心动机（2–6 个音 + 标志性节奏）② 调式与主和弦色彩（参考 `references/theory.md` 第二、三节）③ 和声进行（直接用 `PROGRESSIONS` 里的命名进行或罗马数字）④ 段落情绪曲线（铺垫→展开→异变→高潮→余韵，高潮可升调或先静默再爆发）。
+   - **想做米哈游 / 原神 / 崩坏 / 星铁 / 绝区零 / 二次元游戏音乐风格**：**先读 `references/hoyomix.md`**（或其中对应地区/作品小节）获取调式、配器替代表与配方代码，不要只凭印象堆“钢琴+弦乐”。
    - 复杂编曲（多段落、鼓 Fill、Solo、贝斯走向、吉他 Riff）**优先写 Python 编曲脚本**调用 `studio.compose.Project`（见第三节）。
    - 简单或规则清晰的编曲可以直接写乐谱 JSON（完整规范见 `references/schema.md`）。
 4. **静态检查（必做）**：
@@ -103,6 +107,9 @@ p.save("score.json")
 - `tb.notes(list_of_dicts, start=None)`：不写 `start` 时 `t` 是绝对拍位；写了 `start` 时 `t` 是相对 `start` 的偏移。字典里含 `"drum"` 自动进入鼓轨事件。
 - `tb.melody(seq, start=..., dur=..., vel=..., octave=4)`：`seq` 元素为音名/MIDI 数、`(音高, 时值)` 元组或 `"r"` 休止符，自动串成连续旋律并推进光标，可连续多次调用写多句。
 - `tb.chords(list, start=..., dur=拍数, repeat=次数, roman=False, voicing=..., octave=..., strum=...)` 与 `tb.roman(罗马数字列表, ...)`：按顺序排拍位，不会叠音。
+- `tb.progression(source, start=..., dur=每和弦拍数, repeat=列表循环次数, color=False, color_style="anime"|"lush"|"jazz", voicing="open", octave=3, vel=0.7, strum=0.02, arp=None)`：**一键写命名进行或罗马数字/和弦列表**！`source` 支持进行名（`'royal_road'` 日系王道、`'hope_lift'` 崩3救赎、`'epic_battle'` 史诗战斗、`'borrowed_iv'` 小下属催泪、`'chinese_sus'` 国风悬置、`'funk_two'` 放克等 24+ 个，支持中文别名如 `'王道'`、`'救赎'`），也支持罗马数字列表或具体和弦列表。`color=True` 自动把三和弦升级成 add9/maj9/m9 等色彩和弦。`arp` 可传 `'updown'` 或 `{"pattern":"up","step":0.25,"octaves":2}` 开启琶音器（轨道级开关，琶音轨请单独建轨）。**注意 `repeat` 是整个列表的循环次数**：4 和弦 `dur=4` 时 1 次 `repeat` = 4 小节（16 拍）！
+- `tb.bassline(source, start=..., dur=每和弦拍数, repeat=1, style="root5"|"whole"|"octave"|"gallop"|"walking"|"tumbao", octave=2, vel=0.85)`：自动生成跟着和弦走的贝斯线（含 walking 半音趋近、摇滚 gallop、拉丁 tumbao），写进该轨 `notes`。
+- **其他乐理函数**（`from studio import theory`）：`theory.get_progression(名字, key="D minor", color=True)` 返回和弦列表；`theory.colorize_chord("C","jazz")` → `'Cmaj9'`；`theory.transpose_chord("Bbmaj7", 2)` → `'Cmaj7'`（整段和弦转调用）；`theory.counter_melody(主旋律notes, key, motion="mix")` 自动生成三六度/反向对位副旋律；`theory.motif_transform` 做动机模进/倒影/逆行；`theory.scale_notes("D miyako_bushi", octave=4)` 取调式音阶 MIDI 列表。
 - `tb.pattern(pattern_dict_or_str, start=..., repeat=..., step=0.25)`、`tb.fill(pattern, bar=第几小节)`：鼓 Pattern 与指定小节 Fill。
 - `tb.guitar_riff(chord, pattern, start=..., repeat=..., step=0.25, position=品位, style="power")`：五和弦闷音 Riff。
 - 内部光标链式定位：新 `TrackBuilder` 的 `cursor` 初始为 0，也可以用 `.at(小节号)`（1 起算）、`.advance(bars=小节数)` 移动光标后省略 `start` 连续写作。
@@ -131,11 +138,12 @@ p.save("score.json")
 - 音高 `C4` = 中央 C = MIDI 60；数值 `t`/`dur` 单位是**四分音符拍数**（4/4 拍一小节 = 4）；字符串 `"1/4"` = 四分音符 1 拍，`"1/8"` = 0.5 拍，`"1bar"` = 一小节。
 - 省略 `t` 的 `chords` 会自动按 `dur` 依次排列，不会叠在一起。
 - 鼓步进字符：`X` 重音、`x` 正常、`o` 中、`+` 幽灵音、`.`/`-` 休止；`pattern` 的值也可以是字符串列表，按 `repeat` 循环轮换做变化。
-- 风格与乐器具体怎么配，参考 `references/styles.md` 里的 **12 种曲风配方**（摇滚/金属、Synthwave、Lo-fi、爵士、放克、史诗管弦、新古典钢琴、EDM、后摇氛围、8-bit、国风、Bossa Nova）。
+- 风格与乐器具体怎么配，参考 `references/styles.md` 里的 **12 种曲风配方**（摇滚/金属、Synthwave、Lo-fi、爵士、放克、史诗管弦、新古典钢琴、EDM、后摇氛围、8-bit、国风、Bossa Nova），以及 `references/hoyomix.md` 的米哈游地域/作品专属配方。
 
 ## 五、内置参考曲谱模板（可直接听，也可当改编起点）
 
-`templates/` 下内置三首手工编曲的完整多段落纯音乐模板：
+`templates/` 下内置四首手工编曲的完整多段落纯音乐模板：
+- `liyue_crimson_thunder.json`：《赤霄惊雷 Crimson Thunder》— **HOYO-MiX 式国风史诗战斗**：五声旋律与摇滚和声交织、尺八引子、古筝刮奏与分解、琵琶（三味线）扫弦、竹笛与二胡（小提琴）对话、太鼓与中国镲融入摇滚鼓、高潮二胡叠失真电吉他 Solo，BPM 132，D 小调，18 轨，时长约 1:03。
 - `neon_rain.json`：《霓虹雨夜 Neon Rain Overdrive》— Synthwave × 摇滚/新古典，BPM 116，D 小调，14 轨（双轨失真/过载吉他、80s 清音分解、推弦吉他 Solo、Rhodes、钢琴、Supersaw 主音、双贝斯、弦乐与侧链 Pad），时长约 1:48。
 - `lofi_cafe.json`：《落日喫茶店 Lo-fi Jazz Sunset》— Lo-fi Jazzhop / Neo-Soul，BPM 78，F 大调，黑胶底噪 + 合成 Lo-fi 鼓 + Rhodes + 爵士吉他省略根音 + 半音趋近贝斯 + 萨克斯/颤音琴对话，时长约 1:47。
 - `starlit_piano.json`：《星轨夜曲 Starlit Nocturne》— 新古典双手钢琴 + 大提琴对位 + 弦乐 + 钢片琴，BPM 70，Ab 大调，时长约 1:58。
@@ -162,3 +170,4 @@ python3 <技能目录>/scripts/music_studio.py demo --style neon_rain --out-dir 
    python3 <技能目录>/scripts/music_studio.py import-midi input.mid -o imported_score.json
    ```
    导入后的 JSON 每轨带有 `instrument`（自动按 GM 音色号匹配预设）与 `notes`/`drum_notes`，你可以直接给某轨换乐器（比如把钢琴改成 `guitar.clean`）、调鼓组、加效果器再渲染。
+
