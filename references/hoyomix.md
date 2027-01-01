@@ -243,8 +243,8 @@ for k in range(12):
 
 # 6. 高潮斩击主音（第 48..128 拍，都节调式音阶疾走）
 lead = p.track("电光主音", "synth.saw_lead", pan=0.05, gain_db=-3, delay=0.3)
-# motif4 总长 = 8 * 0.5 = 4 拍，循环 20 次 = 80 拍（48..128）
 motif4 = [("D5",0.5),("Eb5",0.5),("D5",0.5),("A4",0.5),("Bb4",0.5),("A4",0.5),("G4",0.5),("Eb4",0.5)]
+# motif4 总长 = 8 * 0.5 = 4 拍，循环 20 次 = 80 拍（48..128）
 for k in range(20):
     lead.melody(motif4, start=48 + k * 4, vel=0.88 if k % 2 == 0 else 0.8)
 
@@ -302,7 +302,6 @@ brass.chords(["D"], start=70, dur=14, repeat=1, voicing="open", octave=3, vel=0.
 duduk = p.track("Duduk古管", "oboe", pan=0.22, gain_db=-1.0, reverb=0.4)
 duduk.melody([("A3",1),("Bb3",0.5),("A3",0.5),("G3",0.5),("F#3",0.5),("G3",1),("Eb3",1),("D3",3)], start=0, vel=0.65)
 duduk.melody([("A4",1.5),("G4",1),("F#4",1),("Eb4",1.5),("D4",9)], start=70, vel=0.68)
-ey_placeholder = None
 ney = p.track("Ney奈伊笛", "shakuhachi", pan=-0.2, gain_db=-1.5, reverb=0.5)
 ney.melody([("A4",1.5),("Bb4",0.5),("A4",1),("G4",1),("F#4",1),("G4",1),("Eb4",2),("D4",6),("r",3)], start=42, vel=0.78)
 
