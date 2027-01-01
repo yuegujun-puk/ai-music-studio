@@ -1,0 +1,344 @@
+{
+  "title": "赤霄惊雷 Crimson Thunder",
+  "bpm": 132.0,
+  "key": "D minor",
+  "time_signature": [4,4],
+  "seed": 42,
+  "style": "HOYO-MiX Guofeng Orchestral Rock",
+  "master": {"target_lufs":-14.0,"reverb_size":0.82,"delay_beats":0.75},
+  "sections": [{"name":"Intro·云崖","bars":4},{"name":"Battle·交锋","bars":8},{"name":"Duel·琴笛争锋","bars":8},{"name":"Climax·赤霄","bars":8},{"name":"Outro·余音","bars":4}],
+  "tracks": [
+    {
+      "name": "古筝分解",
+      "instrument": "koto",
+      "pan": -0.32,
+      "gain_db": -3.0,
+      "reverb": 0.38,
+      "humanize": 0.05,
+      "chords": [
+        {"t":0.0,"dur":4.0,"chord":"Dmadd9","voicing":"open","octave":3,"vel":0.62}, {"t":4.0,"dur":4.0,"chord":"Bbadd9","voicing":"open","octave":3,"vel":0.62}, {"t":8.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.62}, {"t":12.0,"dur":4.0,"chord":"A9","voicing":"open","octave":3,"vel":0.62}, {"t":16.0,"dur":4.0,"chord":"Dmadd9","voicing":"open","octave":3,"vel":0.62}, {"t":20.0,"dur":4.0,"chord":"Bbadd9","voicing":"open","octave":3,"vel":0.62},
+        {"t":24.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.62}, {"t":28.0,"dur":4.0,"chord":"A9","voicing":"open","octave":3,"vel":0.62}, {"t":32.0,"dur":4.0,"chord":"Dmadd9","voicing":"open","octave":3,"vel":0.62}, {"t":36.0,"dur":4.0,"chord":"Bbadd9","voicing":"open","octave":3,"vel":0.62}, {"t":40.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.62}, {"t":44.0,"dur":4.0,"chord":"A9","voicing":"open","octave":3,"vel":0.62},
+        {"t":48.0,"dur":4.0,"chord":"Dmadd9","voicing":"open","octave":3,"vel":0.62}, {"t":52.0,"dur":4.0,"chord":"Bbadd9","voicing":"open","octave":3,"vel":0.62}, {"t":56.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.62}, {"t":60.0,"dur":4.0,"chord":"A9","voicing":"open","octave":3,"vel":0.62}, {"t":64.0,"dur":4.0,"chord":"Dmadd9","voicing":"open","octave":3,"vel":0.62}, {"t":68.0,"dur":4.0,"chord":"Bbadd9","voicing":"open","octave":3,"vel":0.62},
+        {"t":72.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.62}, {"t":76.0,"dur":4.0,"chord":"A9","voicing":"open","octave":3,"vel":0.62}, {"t":80.0,"dur":4.0,"chord":"Dmadd9","voicing":"open","octave":3,"vel":0.62}, {"t":84.0,"dur":4.0,"chord":"Bbadd9","voicing":"open","octave":3,"vel":0.62}, {"t":88.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.62}, {"t":92.0,"dur":4.0,"chord":"A9","voicing":"open","octave":3,"vel":0.62},
+        {"t":96.0,"dur":4.0,"chord":"Dmadd9","voicing":"open","octave":3,"vel":0.62}, {"t":100.0,"dur":4.0,"chord":"Bbadd9","voicing":"open","octave":3,"vel":0.62}, {"t":104.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.62}, {"t":108.0,"dur":4.0,"chord":"A9","voicing":"open","octave":3,"vel":0.62}, {"t":112.0,"dur":4.0,"chord":"Dmadd9","voicing":"open","octave":3,"vel":0.62}, {"t":116.0,"dur":4.0,"chord":"Bbadd9","voicing":"open","octave":3,"vel":0.62},
+        {"t":120.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.62}, {"t":124.0,"dur":4.0,"chord":"A9","voicing":"open","octave":3,"vel":0.62}
+      ],
+      "arp": {"pattern":"updown","step":0.25,"octaves":2,"gate":0.88}
+    },
+    {
+      "name": "古筝刮奏",
+      "instrument": "koto",
+      "pan": -0.25,
+      "gain_db": -1.5,
+      "reverb": 0.45,
+      "notes": [
+        {"t":13.2,"dur":0.09,"note":62,"vel":0.5}, {"t":13.3,"dur":0.09,"note":65,"vel":0.535}, {"t":13.4,"dur":0.09,"note":67,"vel":0.57}, {"t":13.5,"dur":0.09,"note":69,"vel":0.605}, {"t":13.6,"dur":0.09,"note":72,"vel":0.64}, {"t":13.7,"dur":0.09,"note":74,"vel":0.675},
+        {"t":13.8,"dur":0.09,"note":77,"vel":0.71}, {"t":13.9,"dur":0.09,"note":79,"vel":0.745}, {"t":14.0,"dur":0.09,"note":81,"vel":0.78}, {"t":14.1,"dur":0.09,"note":84,"vel":0.815}, {"t":14.2,"dur":0.09,"note":86,"vel":0.85}, {"t":77.0,"dur":0.09,"note":62,"vel":0.55},
+        {"t":77.1,"dur":0.09,"note":65,"vel":0.59}, {"t":77.2,"dur":0.09,"note":67,"vel":0.63}, {"t":77.3,"dur":0.09,"note":69,"vel":0.67}, {"t":77.4,"dur":0.09,"note":72,"vel":0.71}, {"t":77.5,"dur":0.09,"note":74,"vel":0.75}, {"t":77.6,"dur":0.09,"note":77,"vel":0.79},
+        {"t":77.7,"dur":0.09,"note":79,"vel":0.83}, {"t":77.8,"dur":0.09,"note":81,"vel":0.87}, {"t":77.9,"dur":0.09,"note":84,"vel":0.91}, {"t":78.0,"dur":0.09,"note":86,"vel":0.95}
+      ]
+    },
+    {
+      "name": "弦乐铺底",
+      "instrument": "strings.slow",
+      "gain_db": -4.5,
+      "reverb": 0.48,
+      "chords": [
+        {"t":0.0,"dur":4.0,"chord":"Dm9","voicing":"open","octave":3,"vel":0.58}, {"t":4.0,"dur":4.0,"chord":"Bbmaj7","voicing":"open","octave":3,"vel":0.58}, {"t":8.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.58}, {"t":12.0,"dur":4.0,"chord":"A7sus4","voicing":"open","octave":3,"vel":0.58}, {"t":16.0,"dur":4.0,"chord":"Dm9","voicing":"open","octave":3,"vel":0.58}, {"t":20.0,"dur":4.0,"chord":"Bbmaj7","voicing":"open","octave":3,"vel":0.58},
+        {"t":24.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.58}, {"t":28.0,"dur":4.0,"chord":"A7sus4","voicing":"open","octave":3,"vel":0.58}, {"t":32.0,"dur":4.0,"chord":"Dm9","voicing":"open","octave":3,"vel":0.58}, {"t":36.0,"dur":4.0,"chord":"Bbmaj7","voicing":"open","octave":3,"vel":0.58}, {"t":40.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.58}, {"t":44.0,"dur":4.0,"chord":"A7sus4","voicing":"open","octave":3,"vel":0.58},
+        {"t":48.0,"dur":4.0,"chord":"Dm9","voicing":"open","octave":3,"vel":0.58}, {"t":52.0,"dur":4.0,"chord":"Bbmaj7","voicing":"open","octave":3,"vel":0.58}, {"t":56.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.58}, {"t":60.0,"dur":4.0,"chord":"A7sus4","voicing":"open","octave":3,"vel":0.58}, {"t":64.0,"dur":4.0,"chord":"Dm9","voicing":"open","octave":3,"vel":0.58}, {"t":68.0,"dur":4.0,"chord":"Bbmaj7","voicing":"open","octave":3,"vel":0.58},
+        {"t":72.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.58}, {"t":76.0,"dur":4.0,"chord":"A7sus4","voicing":"open","octave":3,"vel":0.58}, {"t":80.0,"dur":4.0,"chord":"Dm9","voicing":"open","octave":3,"vel":0.58}, {"t":84.0,"dur":4.0,"chord":"Bbmaj7","voicing":"open","octave":3,"vel":0.58}, {"t":88.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.58}, {"t":92.0,"dur":4.0,"chord":"A7sus4","voicing":"open","octave":3,"vel":0.58},
+        {"t":96.0,"dur":4.0,"chord":"Dm9","voicing":"open","octave":3,"vel":0.58}, {"t":100.0,"dur":4.0,"chord":"Bbmaj7","voicing":"open","octave":3,"vel":0.58}, {"t":104.0,"dur":4.0,"chord":"Cadd9","voicing":"open","octave":3,"vel":0.58}, {"t":108.0,"dur":4.0,"chord":"A7sus4","voicing":"open","octave":3,"vel":0.58}
+      ]
+    },
+    {
+      "name": "弦乐群断奏",
+      "instrument": "strings.ensemble",
+      "pan": 0.08,
+      "gain_db": -4.0,
+      "reverb": 0.35,
+      "chords": [
+        {"t":80.0,"dur":1.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":81.0,"dur":1.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":82.0,"dur":1.0,"chord":"C","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":83.0,"dur":1.0,"chord":"A7","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":84.0,"dur":1.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":85.0,"dur":1.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.72,"strum":0.008},
+        {"t":86.0,"dur":1.0,"chord":"C","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":87.0,"dur":1.0,"chord":"A7","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":88.0,"dur":1.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":89.0,"dur":1.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":90.0,"dur":1.0,"chord":"C","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":91.0,"dur":1.0,"chord":"A7","voicing":"open","octave":3,"vel":0.72,"strum":0.008},
+        {"t":92.0,"dur":1.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":93.0,"dur":1.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":94.0,"dur":1.0,"chord":"C","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":95.0,"dur":1.0,"chord":"A7","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":96.0,"dur":1.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":97.0,"dur":1.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.72,"strum":0.008},
+        {"t":98.0,"dur":1.0,"chord":"C","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":99.0,"dur":1.0,"chord":"A7","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":100.0,"dur":1.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":101.0,"dur":1.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":102.0,"dur":1.0,"chord":"C","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":103.0,"dur":1.0,"chord":"A7","voicing":"open","octave":3,"vel":0.72,"strum":0.008},
+        {"t":104.0,"dur":1.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":105.0,"dur":1.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":106.0,"dur":1.0,"chord":"C","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":107.0,"dur":1.0,"chord":"A7","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":108.0,"dur":1.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":109.0,"dur":1.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.72,"strum":0.008},
+        {"t":110.0,"dur":1.0,"chord":"C","voicing":"open","octave":3,"vel":0.72,"strum":0.008}, {"t":111.0,"dur":1.0,"chord":"A7","voicing":"open","octave":3,"vel":0.72,"strum":0.008}
+      ]
+    },
+    {
+      "name": "尺八引子",
+      "instrument": "shakuhachi",
+      "pan": 0.2,
+      "gain_db": -1.0,
+      "reverb": 0.5,
+      "delay": 0.15,
+      "notes": [
+        {"t":0.0,"dur":2.5,"note":69,"vel":0.62}, {"t":2.5,"dur":0.5,"note":67,"vel":0.62}, {"t":3.0,"dur":1.0,"note":65,"vel":0.62}, {"t":4.0,"dur":3.0,"note":62,"vel":0.62}, {"t":8.0,"dur":1.0,"note":65,"vel":0.62}, {"t":9.0,"dur":1.0,"note":67,"vel":0.62},
+        {"t":10.0,"dur":3.0,"note":69,"vel":0.62}
+      ]
+    },
+    {
+      "name": "琵琶扫弦",
+      "instrument": "shamisen",
+      "pan": 0.36,
+      "gain_db": -3.0,
+      "reverb": 0.2,
+      "chords": [
+        {"t":16.0,"dur":2.0,"chord":"Dm","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":18.0,"dur":2.0,"chord":"Bb","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":20.0,"dur":2.0,"chord":"C","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":22.0,"dur":2.0,"chord":"A7","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":24.0,"dur":2.0,"chord":"Dm","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":26.0,"dur":2.0,"chord":"Bb","voicing":"close","octave":4,"vel":0.74,"strum":0.01},
+        {"t":28.0,"dur":2.0,"chord":"C","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":30.0,"dur":2.0,"chord":"A7","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":32.0,"dur":2.0,"chord":"Dm","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":34.0,"dur":2.0,"chord":"Bb","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":36.0,"dur":2.0,"chord":"C","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":38.0,"dur":2.0,"chord":"A7","voicing":"close","octave":4,"vel":0.74,"strum":0.01},
+        {"t":40.0,"dur":2.0,"chord":"Dm","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":42.0,"dur":2.0,"chord":"Bb","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":44.0,"dur":2.0,"chord":"C","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":46.0,"dur":2.0,"chord":"A7","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":48.0,"dur":2.0,"chord":"Dm","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":50.0,"dur":2.0,"chord":"Bb","voicing":"close","octave":4,"vel":0.74,"strum":0.01},
+        {"t":52.0,"dur":2.0,"chord":"C","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":54.0,"dur":2.0,"chord":"A7","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":56.0,"dur":2.0,"chord":"Dm","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":58.0,"dur":2.0,"chord":"Bb","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":60.0,"dur":2.0,"chord":"C","voicing":"close","octave":4,"vel":0.74,"strum":0.01}, {"t":62.0,"dur":2.0,"chord":"A7","voicing":"close","octave":4,"vel":0.74,"strum":0.01}
+      ]
+    },
+    {
+      "name": "竹笛主题",
+      "instrument": "flute",
+      "pan": 0.22,
+      "gain_db": 0.8,
+      "reverb": 0.32,
+      "notes": [
+        {"t":16.0,"dur":0.46,"note":"D5","vel":0.82}, {"t":16.5,"dur":0.46,"note":"C5","vel":0.82}, {"t":17.0,"dur":0.46,"note":"A4","vel":0.82}, {"t":18.0,"dur":0.46,"note":"C5","vel":0.82}, {"t":19.0,"dur":0.46,"note":"D5","vel":0.82}, {"t":20.0,"dur":0.46,"note":"A4","vel":0.82},
+        {"t":21.0,"dur":0.46,"note":"F4","vel":0.82}, {"t":22.0,"dur":0.46,"note":"D4","vel":0.82}, {"t":24.0,"dur":0.46,"note":"F5","vel":0.82}, {"t":25.0,"dur":0.46,"note":"D5","vel":0.82}, {"t":25.5,"dur":0.46,"note":"C5","vel":0.82}, {"t":26.0,"dur":0.46,"note":"A4","vel":0.82},
+        {"t":27.0,"dur":0.46,"note":"C5","vel":0.82}, {"t":27.5,"dur":0.46,"note":"D5","vel":0.82}, {"t":28.0,"dur":0.46,"note":"F5","vel":0.82}, {"t":29.0,"dur":0.46,"note":"G5","vel":0.82}, {"t":30.0,"dur":0.46,"note":"A5","vel":0.82}, {"t":64.0,"dur":0.46,"note":"A4","vel":0.85},
+        {"t":65.0,"dur":0.46,"note":"C5","vel":0.85}, {"t":65.5,"dur":0.46,"note":"D5","vel":0.85}, {"t":66.0,"dur":0.46,"note":"F5","vel":0.85}, {"t":67.0,"dur":0.46,"note":"D5","vel":0.85}, {"t":68.0,"dur":0.46,"note":"G5","vel":0.85}, {"t":69.0,"dur":0.46,"note":"F5","vel":0.85},
+        {"t":69.5,"dur":0.46,"note":"D5","vel":0.85}, {"t":70.0,"dur":0.46,"note":"C5","vel":0.85}, {"t":72.0,"dur":0.46,"note":"A4","vel":0.85}, {"t":72.5,"dur":0.46,"note":"C5","vel":0.85}, {"t":73.0,"dur":0.46,"note":"D5","vel":0.85}, {"t":74.0,"dur":0.46,"note":"F5","vel":0.85},
+        {"t":75.0,"dur":0.46,"note":"G5","vel":0.85}, {"t":76.0,"dur":0.46,"note":"A5","vel":0.85}, {"t":77.0,"dur":0.46,"note":"G5","vel":0.85}, {"t":77.5,"dur":0.46,"note":"F5","vel":0.85}, {"t":78.0,"dur":0.46,"note":"G5","vel":0.85}, {"t":79.0,"dur":0.46,"note":"A5","vel":0.85}
+      ]
+    },
+    {
+      "name": "二胡Solo",
+      "instrument": "violin",
+      "pan": -0.12,
+      "gain_db": -0.5,
+      "reverb": 0.35,
+      "notes": [
+        {"t":48.0,"dur":0.75,"note":"A4","vel":0.86}, {"t":48.75,"dur":0.25,"note":"C5","vel":0.86}, {"t":49.0,"dur":1.0,"note":"D5","vel":0.86}, {"t":50.5,"dur":0.5,"note":"F5","vel":0.86}, {"t":51.0,"dur":0.5,"note":"A5","vel":0.86}, {"t":51.5,"dur":0.5,"note":"G5","vel":0.86},
+        {"t":52.0,"dur":1.0,"note":"F5","vel":0.86}, {"t":53.0,"dur":0.5,"note":"G5","vel":0.86}, {"t":53.5,"dur":0.5,"note":"F5","vel":0.86}, {"t":54.0,"dur":1.5,"note":"D5","vel":0.86}, {"t":56.0,"dur":0.75,"note":"C5","vel":0.86}, {"t":56.75,"dur":0.25,"note":"D5","vel":0.86},
+        {"t":57.0,"dur":1.0,"note":"F5","vel":0.86}, {"t":58.0,"dur":1.0,"note":"G5","vel":0.86}, {"t":60.0,"dur":2.0,"note":"A5","vel":0.86}, {"t":62.0,"dur":1.0,"note":"G5","vel":0.86}, {"t":63.0,"dur":1.0,"note":"E5","vel":0.86}, {"t":80.0,"dur":0.5,"note":"D5","vel":0.95},
+        {"t":80.5,"dur":0.5,"note":"E5","vel":0.95}, {"t":81.0,"dur":1,"note":"F5","vel":0.95}, {"t":82.0,"dur":1,"note":"G5","vel":0.95}, {"t":83.0,"dur":1,"note":"A5","vel":0.95}, {"t":84.0,"dur":2,"note":"C6","vel":0.95}, {"t":86.0,"dur":1,"note":"A5","vel":0.95},
+        {"t":87.0,"dur":1,"note":"G5","vel":0.95}, {"t":88.0,"dur":1.5,"note":"F5","vel":0.95}, {"t":89.5,"dur":0.5,"note":"G5","vel":0.95}, {"t":90.0,"dur":1,"note":"A5","vel":0.95}, {"t":91.0,"dur":1,"note":"F5","vel":0.95}, {"t":92.0,"dur":2,"note":"D5","vel":0.95},
+        {"t":94.0,"dur":1,"note":"F5","vel":0.95}, {"t":95.0,"dur":1,"note":"A5","vel":0.95}, {"t":96.0,"dur":0.5,"note":"D6","vel":0.95}, {"t":96.5,"dur":0.5,"note":"C6","vel":0.95}, {"t":97.0,"dur":1,"note":"A5","vel":0.95}, {"t":98.0,"dur":1,"note":"G5","vel":0.95},
+        {"t":99.0,"dur":1,"note":"A5","vel":0.95}, {"t":100.0,"dur":2,"note":"D6","vel":0.95}, {"t":102.0,"dur":2,"note":"C6","vel":0.95}, {"t":104.0,"dur":1,"note":"Bb5","vel":0.95}, {"t":105.0,"dur":1,"note":"A5","vel":0.95}, {"t":106.0,"dur":1,"note":"G5","vel":0.95},
+        {"t":107.0,"dur":1,"note":"F5","vel":0.95}, {"t":108.0,"dur":4,"note":"A5","vel":0.95}
+      ]
+    },
+    {
+      "name": "失真吉他叠奏",
+      "instrument": "guitar.lead",
+      "engine": "synth",
+      "amp": "lead_drive",
+      "pan": 0.08,
+      "gain_db": -4.0,
+      "delay": 0.28,
+      "reverb": 0.25,
+      "notes": [
+        {"t":80.0,"dur":0.5,"note":"D5","vel":0.85,"vibrato":0.3}, {"t":80.5,"dur":0.5,"note":"E5","vel":0.85,"vibrato":0.3}, {"t":81.0,"dur":1,"note":"F5","vel":0.85,"vibrato":0.3}, {"t":82.0,"dur":1,"note":"G5","vel":0.85,"vibrato":0.3}, {"t":83.0,"dur":1,"note":"A5","vel":0.85,"vibrato":0.3}, {"t":84.0,"dur":2,"note":"C6","vel":0.85,"vibrato":0.3},
+        {"t":86.0,"dur":1,"note":"A5","vel":0.85,"vibrato":0.3}, {"t":87.0,"dur":1,"note":"G5","vel":0.85,"vibrato":0.3}, {"t":88.0,"dur":1.5,"note":"F5","vel":0.85,"vibrato":0.3}, {"t":89.5,"dur":0.5,"note":"G5","vel":0.85,"vibrato":0.3}, {"t":90.0,"dur":1,"note":"A5","vel":0.85,"vibrato":0.3}, {"t":91.0,"dur":1,"note":"F5","vel":0.85,"vibrato":0.3},
+        {"t":92.0,"dur":2,"note":"D5","vel":0.85,"vibrato":0.3}, {"t":94.0,"dur":1,"note":"F5","vel":0.85,"vibrato":0.3}, {"t":95.0,"dur":1,"note":"A5","vel":0.85,"vibrato":0.3}, {"t":96.0,"dur":0.5,"note":"D6","vel":0.85,"vibrato":0.3}, {"t":96.5,"dur":0.5,"note":"C6","vel":0.85,"vibrato":0.3}, {"t":97.0,"dur":1,"note":"A5","vel":0.85,"vibrato":0.3},
+        {"t":98.0,"dur":1,"note":"G5","vel":0.85,"vibrato":0.3}, {"t":99.0,"dur":1,"note":"A5","vel":0.85,"vibrato":0.3}, {"t":100.0,"dur":2,"note":"D6","vel":0.85,"vibrato":0.3}, {"t":102.0,"dur":2,"note":"C6","vel":0.85,"vibrato":0.3}, {"t":104.0,"dur":1,"note":"Bb5","vel":0.85,"vibrato":0.3}, {"t":105.0,"dur":1,"note":"A5","vel":0.85,"vibrato":0.3},
+        {"t":106.0,"dur":1,"note":"G5","vel":0.85,"vibrato":0.3}, {"t":107.0,"dur":1,"note":"F5","vel":0.85,"vibrato":0.3}, {"t":108.0,"dur":4,"note":"A5","vel":0.85,"vibrato":0.3}
+      ]
+    },
+    {
+      "name": "吉他L",
+      "instrument": "guitar.distortion",
+      "pan": -0.62,
+      "gain_db": -6.0,
+      "reverb": 0.15,
+      "notes": [
+        {"t":80.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":80.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":80.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":80.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":80.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":80.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":80.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":80.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":80.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":81.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":81.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":81.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":81.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":81.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":81.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":82.0,"dur":0.95,"note":50,"vel":0.98}, {"t":82.0088,"dur":0.9412,"note":57,"vel":0.96}, {"t":82.0176,"dur":0.9324,"note":62,"vel":0.941},
+        {"t":82.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":82.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":82.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":82.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":82.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":82.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":83.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":83.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":83.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":83.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":83.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":83.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":83.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":83.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":83.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":84.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":84.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":84.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":84.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":84.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":84.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":84.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":84.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":84.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":85.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":85.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":85.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":85.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":85.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":85.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":86.0,"dur":0.95,"note":46,"vel":0.98}, {"t":86.0088,"dur":0.9412,"note":53,"vel":0.96}, {"t":86.0176,"dur":0.9324,"note":58,"vel":0.941}, {"t":86.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":86.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":86.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":86.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":86.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":86.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":87.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":87.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":87.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":87.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":87.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":87.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":87.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":87.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":87.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":88.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":88.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":88.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":88.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":88.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":88.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":88.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":88.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":88.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":89.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":89.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":89.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":89.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":89.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":89.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":90.0,"dur":0.95,"note":48,"vel":0.98}, {"t":90.0088,"dur":0.9412,"note":55,"vel":0.96}, {"t":90.0176,"dur":0.9324,"note":60,"vel":0.941},
+        {"t":90.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":90.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":90.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":90.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":90.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":90.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":91.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":91.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":91.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":91.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":91.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":91.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":91.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":91.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":91.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":92.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":92.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":92.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":92.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":92.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":92.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":92.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":92.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":92.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":93.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":93.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":93.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":93.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":93.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":93.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":94.0,"dur":0.95,"note":45,"vel":0.98}, {"t":94.0088,"dur":0.9412,"note":52,"vel":0.96}, {"t":94.0176,"dur":0.9324,"note":57,"vel":0.941}, {"t":94.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":94.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":94.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":94.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":94.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":94.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":95.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":95.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":95.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":95.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":95.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":95.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":95.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":95.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":95.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":96.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":96.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":96.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":96.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":96.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":96.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":96.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":96.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":96.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":97.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":97.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":97.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":97.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":97.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":97.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":98.0,"dur":0.95,"note":50,"vel":0.98}, {"t":98.0088,"dur":0.9412,"note":57,"vel":0.96}, {"t":98.0176,"dur":0.9324,"note":62,"vel":0.941},
+        {"t":98.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":98.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":98.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":98.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":98.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":98.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":99.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":99.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":99.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":99.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":99.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":99.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":99.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":99.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":99.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":100.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":100.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":100.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":100.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":100.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":100.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":100.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":100.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":100.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":101.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":101.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":101.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":101.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":101.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":101.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":102.0,"dur":0.95,"note":46,"vel":0.98}, {"t":102.0088,"dur":0.9412,"note":53,"vel":0.96}, {"t":102.0176,"dur":0.9324,"note":58,"vel":0.941}, {"t":102.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":102.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":102.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":102.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":102.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":102.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":103.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":103.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":103.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":103.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":103.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":103.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":103.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":103.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":103.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":104.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":104.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":104.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":104.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":104.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":104.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":104.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":104.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":104.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":105.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":105.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":105.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":105.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":105.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":105.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":106.0,"dur":0.95,"note":48,"vel":0.98}, {"t":106.0088,"dur":0.9412,"note":55,"vel":0.96}, {"t":106.0176,"dur":0.9324,"note":60,"vel":0.941},
+        {"t":106.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":106.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":106.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":106.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":106.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":106.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":107.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":107.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":107.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":107.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":107.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":107.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":107.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":107.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":107.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":108.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":108.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":108.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":108.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":108.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":108.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":108.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":108.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":108.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":109.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":109.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":109.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":109.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":109.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":109.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":110.0,"dur":0.95,"note":45,"vel":0.98}, {"t":110.0088,"dur":0.9412,"note":52,"vel":0.96}, {"t":110.0176,"dur":0.9324,"note":57,"vel":0.941}, {"t":110.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":110.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":110.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":110.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":110.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":110.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":111.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":111.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":111.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":111.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":111.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":111.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":111.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":111.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":111.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}
+      ]
+    },
+    {
+      "name": "吉他R",
+      "instrument": "guitar.overdrive",
+      "pan": 0.62,
+      "gain_db": -6.0,
+      "reverb": 0.15,
+      "notes": [
+        {"t":80.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":80.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":80.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":80.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":80.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":80.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":80.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":80.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":80.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":81.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":81.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":81.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":81.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":81.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":81.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":82.0,"dur":0.95,"note":50,"vel":0.98}, {"t":82.0088,"dur":0.9412,"note":57,"vel":0.96}, {"t":82.0176,"dur":0.9324,"note":62,"vel":0.941},
+        {"t":82.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":82.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":82.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":82.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":82.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":82.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":83.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":83.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":83.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":83.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":83.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":83.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":83.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":83.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":83.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":84.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":84.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":84.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":84.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":84.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":84.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":84.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":84.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":84.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":85.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":85.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":85.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":85.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":85.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":85.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":86.0,"dur":0.95,"note":46,"vel":0.98}, {"t":86.0088,"dur":0.9412,"note":53,"vel":0.96}, {"t":86.0176,"dur":0.9324,"note":58,"vel":0.941}, {"t":86.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":86.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":86.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":86.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":86.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":86.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":87.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":87.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":87.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":87.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":87.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":87.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":87.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":87.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":87.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":88.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":88.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":88.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":88.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":88.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":88.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":88.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":88.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":88.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":89.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":89.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":89.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":89.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":89.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":89.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":90.0,"dur":0.95,"note":48,"vel":0.98}, {"t":90.0088,"dur":0.9412,"note":55,"vel":0.96}, {"t":90.0176,"dur":0.9324,"note":60,"vel":0.941},
+        {"t":90.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":90.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":90.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":90.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":90.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":90.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":91.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":91.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":91.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":91.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":91.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":91.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":91.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":91.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":91.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":92.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":92.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":92.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":92.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":92.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":92.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":92.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":92.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":92.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":93.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":93.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":93.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":93.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":93.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":93.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":94.0,"dur":0.95,"note":45,"vel":0.98}, {"t":94.0088,"dur":0.9412,"note":52,"vel":0.96}, {"t":94.0176,"dur":0.9324,"note":57,"vel":0.941}, {"t":94.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":94.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":94.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":94.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":94.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":94.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":95.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":95.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":95.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":95.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":95.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":95.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":95.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":95.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":95.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":96.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":96.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":96.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":96.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":96.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":96.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":96.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":96.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":96.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":97.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":97.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":97.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":97.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":97.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":97.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":98.0,"dur":0.95,"note":50,"vel":0.98}, {"t":98.0088,"dur":0.9412,"note":57,"vel":0.96}, {"t":98.0176,"dur":0.9324,"note":62,"vel":0.941},
+        {"t":98.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":98.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":98.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":98.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":98.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":98.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":99.0,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":99.0088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":99.0176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":99.5,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":99.5088,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":99.5176,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true},
+        {"t":99.75,"dur":0.2125,"note":50,"vel":0.86,"palm_mute":true}, {"t":99.7588,"dur":0.2037,"note":57,"vel":0.843,"palm_mute":true}, {"t":99.7676,"dur":0.1949,"note":62,"vel":0.826,"palm_mute":true}, {"t":100.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":100.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":100.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":100.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":100.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":100.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":100.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":100.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":100.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":101.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":101.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":101.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":101.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":101.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":101.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":102.0,"dur":0.95,"note":46,"vel":0.98}, {"t":102.0088,"dur":0.9412,"note":53,"vel":0.96}, {"t":102.0176,"dur":0.9324,"note":58,"vel":0.941}, {"t":102.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":102.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":102.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":102.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":102.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":102.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":103.0,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":103.0088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":103.0176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":103.5,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":103.5088,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":103.5176,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true}, {"t":103.75,"dur":0.2125,"note":46,"vel":0.86,"palm_mute":true}, {"t":103.7588,"dur":0.2037,"note":53,"vel":0.843,"palm_mute":true}, {"t":103.7676,"dur":0.1949,"note":58,"vel":0.826,"palm_mute":true},
+        {"t":104.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":104.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":104.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":104.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":104.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":104.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":104.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":104.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":104.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":105.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":105.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":105.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":105.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":105.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":105.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":106.0,"dur":0.95,"note":48,"vel":0.98}, {"t":106.0088,"dur":0.9412,"note":55,"vel":0.96}, {"t":106.0176,"dur":0.9324,"note":60,"vel":0.941},
+        {"t":106.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":106.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":106.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":106.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":106.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":106.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":107.0,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":107.0088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":107.0176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":107.5,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":107.5088,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":107.5176,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true},
+        {"t":107.75,"dur":0.2125,"note":48,"vel":0.86,"palm_mute":true}, {"t":107.7588,"dur":0.2037,"note":55,"vel":0.843,"palm_mute":true}, {"t":107.7676,"dur":0.1949,"note":60,"vel":0.826,"palm_mute":true}, {"t":108.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":108.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":108.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":108.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":108.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":108.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":108.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":108.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":108.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":109.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":109.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":109.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":109.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":109.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":109.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":110.0,"dur":0.95,"note":45,"vel":0.98}, {"t":110.0088,"dur":0.9412,"note":52,"vel":0.96}, {"t":110.0176,"dur":0.9324,"note":57,"vel":0.941}, {"t":110.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":110.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":110.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":110.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":110.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":110.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":111.0,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":111.0088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":111.0176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true},
+        {"t":111.5,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":111.5088,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":111.5176,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}, {"t":111.75,"dur":0.2125,"note":45,"vel":0.86,"palm_mute":true}, {"t":111.7588,"dur":0.2037,"note":52,"vel":0.843,"palm_mute":true}, {"t":111.7676,"dur":0.1949,"note":57,"vel":0.826,"palm_mute":true}
+      ]
+    },
+    {
+      "name": "铜管号角",
+      "instrument": "brass.section",
+      "gain_db": -4.5,
+      "pan": -0.05,
+      "reverb": 0.38,
+      "chords": [
+        {"t":80.0,"dur":4.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.88,"strum":0.015}, {"t":84.0,"dur":4.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.88,"strum":0.015}, {"t":88.0,"dur":4.0,"chord":"C","voicing":"open","octave":3,"vel":0.88,"strum":0.015}, {"t":92.0,"dur":4.0,"chord":"A7","voicing":"open","octave":3,"vel":0.88,"strum":0.015}, {"t":96.0,"dur":4.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.88,"strum":0.015}, {"t":100.0,"dur":4.0,"chord":"Bb","voicing":"open","octave":3,"vel":0.88,"strum":0.015},
+        {"t":104.0,"dur":4.0,"chord":"C","voicing":"open","octave":3,"vel":0.88,"strum":0.015}, {"t":108.0,"dur":4.0,"chord":"A7","voicing":"open","octave":3,"vel":0.88,"strum":0.015}
+      ]
+    },
+    {
+      "name": "铜管推升",
+      "instrument": "brass.section",
+      "gain_db": -4.0,
+      "pan": 0.05,
+      "reverb": 0.38,
+      "chords": [
+        {"t":96.0,"dur":4.0,"chord":"F","voicing":"open","octave":4,"vel":0.85,"strum":0.02}, {"t":100.0,"dur":4.0,"chord":"C","voicing":"open","octave":4,"vel":0.85,"strum":0.02}, {"t":104.0,"dur":4.0,"chord":"Dm","voicing":"open","octave":4,"vel":0.85,"strum":0.02}, {"t":108.0,"dur":4.0,"chord":"Bb","voicing":"open","octave":4,"vel":0.85,"strum":0.02}
+      ]
+    },
+    {
+      "name": "摇滚战鼓",
+      "instrument": "drumkit.custom",
+      "kit": "drumkit.power",
+      "gain_db": 0.0,
+      "humanize": 0.05,
+      "drums": [
+        {"t":4.0,"pattern":{"kick":"X.......X......."},"repeat":3,"step":0.25,"vel_scale":1.0}, {"t":16.0,"pattern":{"kick":"X.....x...x..X..","snare":"....X.......X..+","china":"X...............","closed_hat":"x.x.x.x.x.x.x.x."},"repeat":3,"step":0.25,"vel_scale":1.0}, {"t":64.0,"pattern":{"kick":"X..x....X..x....","snare":"....X..x....X..+","china":"X.......X.......","closed_hat":"x.xxx.xxx.xxx.xx"},"repeat":3,"step":0.25,"vel_scale":1.0}, {"t":76.0,"pattern":{"snare":"+xXxXxXxXXXXXXXX"},"repeat":1,"step":0.25,"vel_scale":1.0}, {"t":80.0,"pattern":{"kick":"X..x..X.X..x..X.","snare":"....X.......X..+","crash":"X.......X.......","open_hat":"..o.......o....."},"repeat":8,"step":0.25,"vel_scale":1.0}
+      ]
+    },
+    {
+      "name": "太鼓战鼓",
+      "instrument": "taiko",
+      "gain_db": -1.5,
+      "pan": -0.05,
+      "notes": [
+        {"t":80.0,"dur":1,"note":"D2","vel":0.95}, {"t":82.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":84.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":86.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":88.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":90.0,"dur":0.6,"note":"D2","vel":0.7},
+        {"t":92.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":94.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":96.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":98.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":100.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":102.0,"dur":0.6,"note":"D2","vel":0.7},
+        {"t":104.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":106.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":108.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":110.0,"dur":0.6,"note":"D2","vel":0.7}, {"t":112.0,"dur":8,"note":"D2","vel":0.9}
+      ]
+    },
+    {
+      "name": "贝斯",
+      "instrument": "bass.pick",
+      "gain_db": -1.0,
+      "notes": [
+        {"t":0.0,"dur":16.0,"note":38,"vel":0.6}, {"t":16.0,"dur":0.9,"note":38,"vel":0.85}, {"t":17.0,"dur":0.9,"note":45,"vel":0.722}, {"t":18.0,"dur":0.9,"note":38,"vel":0.85}, {"t":19.0,"dur":0.9,"note":45,"vel":0.722}, {"t":20.0,"dur":0.9,"note":46,"vel":0.85},
+        {"t":21.0,"dur":0.9,"note":53,"vel":0.722}, {"t":22.0,"dur":0.9,"note":46,"vel":0.85}, {"t":23.0,"dur":0.9,"note":53,"vel":0.722}, {"t":24.0,"dur":0.9,"note":36,"vel":0.85}, {"t":25.0,"dur":0.9,"note":43,"vel":0.722}, {"t":26.0,"dur":0.9,"note":36,"vel":0.85},
+        {"t":27.0,"dur":0.9,"note":43,"vel":0.722}, {"t":28.0,"dur":0.9,"note":45,"vel":0.85}, {"t":29.0,"dur":0.9,"note":52,"vel":0.722}, {"t":30.0,"dur":0.9,"note":45,"vel":0.85}, {"t":31.0,"dur":0.9,"note":52,"vel":0.722}, {"t":32.0,"dur":0.9,"note":38,"vel":0.85},
+        {"t":33.0,"dur":0.9,"note":45,"vel":0.722}, {"t":34.0,"dur":0.9,"note":38,"vel":0.85}, {"t":35.0,"dur":0.9,"note":45,"vel":0.722}, {"t":36.0,"dur":0.9,"note":46,"vel":0.85}, {"t":37.0,"dur":0.9,"note":53,"vel":0.722}, {"t":38.0,"dur":0.9,"note":46,"vel":0.85},
+        {"t":39.0,"dur":0.9,"note":53,"vel":0.722}, {"t":40.0,"dur":0.9,"note":36,"vel":0.85}, {"t":41.0,"dur":0.9,"note":43,"vel":0.722}, {"t":42.0,"dur":0.9,"note":36,"vel":0.85}, {"t":43.0,"dur":0.9,"note":43,"vel":0.722}, {"t":44.0,"dur":0.9,"note":45,"vel":0.85},
+        {"t":45.0,"dur":0.9,"note":52,"vel":0.722}, {"t":46.0,"dur":0.9,"note":45,"vel":0.85}, {"t":47.0,"dur":0.9,"note":52,"vel":0.722}, {"t":48.0,"dur":0.9,"note":38,"vel":0.85}, {"t":49.0,"dur":0.9,"note":45,"vel":0.722}, {"t":50.0,"dur":0.9,"note":38,"vel":0.85},
+        {"t":51.0,"dur":0.9,"note":45,"vel":0.722}, {"t":52.0,"dur":0.9,"note":46,"vel":0.85}, {"t":53.0,"dur":0.9,"note":53,"vel":0.722}, {"t":54.0,"dur":0.9,"note":46,"vel":0.85}, {"t":55.0,"dur":0.9,"note":53,"vel":0.722}, {"t":56.0,"dur":0.9,"note":36,"vel":0.85},
+        {"t":57.0,"dur":0.9,"note":43,"vel":0.722}, {"t":58.0,"dur":0.9,"note":36,"vel":0.85}, {"t":59.0,"dur":0.9,"note":43,"vel":0.722}, {"t":60.0,"dur":0.9,"note":45,"vel":0.85}, {"t":61.0,"dur":0.9,"note":52,"vel":0.722}, {"t":62.0,"dur":0.9,"note":45,"vel":0.85},
+        {"t":63.0,"dur":0.9,"note":52,"vel":0.722}, {"t":64.0,"dur":0.9,"note":38,"vel":0.85}, {"t":65.0,"dur":0.9,"note":45,"vel":0.722}, {"t":66.0,"dur":0.9,"note":38,"vel":0.85}, {"t":67.0,"dur":0.9,"note":45,"vel":0.722}, {"t":68.0,"dur":0.9,"note":46,"vel":0.85},
+        {"t":69.0,"dur":0.9,"note":53,"vel":0.722}, {"t":70.0,"dur":0.9,"note":46,"vel":0.85}, {"t":71.0,"dur":0.9,"note":53,"vel":0.722}, {"t":72.0,"dur":0.9,"note":36,"vel":0.85}, {"t":73.0,"dur":0.9,"note":43,"vel":0.722}, {"t":74.0,"dur":0.9,"note":36,"vel":0.85},
+        {"t":75.0,"dur":0.9,"note":43,"vel":0.722}, {"t":76.0,"dur":0.9,"note":45,"vel":0.85}, {"t":77.0,"dur":0.9,"note":52,"vel":0.722}, {"t":78.0,"dur":0.9,"note":45,"vel":0.85}, {"t":79.0,"dur":0.9,"note":52,"vel":0.722}, {"t":80.0,"dur":0.72,"note":38,"vel":0.9},
+        {"t":80.75,"dur":0.22,"note":38,"vel":0.738}, {"t":81.0,"dur":0.72,"note":38,"vel":0.9}, {"t":81.75,"dur":0.22,"note":38,"vel":0.738}, {"t":82.0,"dur":0.72,"note":38,"vel":0.9}, {"t":82.75,"dur":0.22,"note":38,"vel":0.738}, {"t":83.0,"dur":0.72,"note":45,"vel":0.9},
+        {"t":83.75,"dur":0.22,"note":45,"vel":0.738}, {"t":84.0,"dur":0.72,"note":46,"vel":0.9}, {"t":84.75,"dur":0.22,"note":46,"vel":0.738}, {"t":85.0,"dur":0.72,"note":46,"vel":0.9}, {"t":85.75,"dur":0.22,"note":46,"vel":0.738}, {"t":86.0,"dur":0.72,"note":46,"vel":0.9},
+        {"t":86.75,"dur":0.22,"note":46,"vel":0.738}, {"t":87.0,"dur":0.72,"note":53,"vel":0.9}, {"t":87.75,"dur":0.22,"note":53,"vel":0.738}, {"t":88.0,"dur":0.72,"note":36,"vel":0.9}, {"t":88.75,"dur":0.22,"note":36,"vel":0.738}, {"t":89.0,"dur":0.72,"note":36,"vel":0.9},
+        {"t":89.75,"dur":0.22,"note":36,"vel":0.738}, {"t":90.0,"dur":0.72,"note":36,"vel":0.9}, {"t":90.75,"dur":0.22,"note":36,"vel":0.738}, {"t":91.0,"dur":0.72,"note":43,"vel":0.9}, {"t":91.75,"dur":0.22,"note":43,"vel":0.738}, {"t":92.0,"dur":0.72,"note":45,"vel":0.9},
+        {"t":92.75,"dur":0.22,"note":45,"vel":0.738}, {"t":93.0,"dur":0.72,"note":45,"vel":0.9}, {"t":93.75,"dur":0.22,"note":45,"vel":0.738}, {"t":94.0,"dur":0.72,"note":45,"vel":0.9}, {"t":94.75,"dur":0.22,"note":45,"vel":0.738}, {"t":95.0,"dur":0.72,"note":52,"vel":0.9},
+        {"t":95.75,"dur":0.22,"note":52,"vel":0.738}, {"t":96.0,"dur":0.72,"note":38,"vel":0.9}, {"t":96.75,"dur":0.22,"note":38,"vel":0.738}, {"t":97.0,"dur":0.72,"note":38,"vel":0.9}, {"t":97.75,"dur":0.22,"note":38,"vel":0.738}, {"t":98.0,"dur":0.72,"note":38,"vel":0.9},
+        {"t":98.75,"dur":0.22,"note":38,"vel":0.738}, {"t":99.0,"dur":0.72,"note":45,"vel":0.9}, {"t":99.75,"dur":0.22,"note":45,"vel":0.738}, {"t":100.0,"dur":0.72,"note":46,"vel":0.9}, {"t":100.75,"dur":0.22,"note":46,"vel":0.738}, {"t":101.0,"dur":0.72,"note":46,"vel":0.9},
+        {"t":101.75,"dur":0.22,"note":46,"vel":0.738}, {"t":102.0,"dur":0.72,"note":46,"vel":0.9}, {"t":102.75,"dur":0.22,"note":46,"vel":0.738}, {"t":103.0,"dur":0.72,"note":53,"vel":0.9}, {"t":103.75,"dur":0.22,"note":53,"vel":0.738}, {"t":104.0,"dur":0.72,"note":36,"vel":0.9},
+        {"t":104.75,"dur":0.22,"note":36,"vel":0.738}, {"t":105.0,"dur":0.72,"note":36,"vel":0.9}, {"t":105.75,"dur":0.22,"note":36,"vel":0.738}, {"t":106.0,"dur":0.72,"note":36,"vel":0.9}, {"t":106.75,"dur":0.22,"note":36,"vel":0.738}, {"t":107.0,"dur":0.72,"note":43,"vel":0.9},
+        {"t":107.75,"dur":0.22,"note":43,"vel":0.738}, {"t":108.0,"dur":0.72,"note":45,"vel":0.9}, {"t":108.75,"dur":0.22,"note":45,"vel":0.738}, {"t":109.0,"dur":0.72,"note":45,"vel":0.9}, {"t":109.75,"dur":0.22,"note":45,"vel":0.738}, {"t":110.0,"dur":0.72,"note":45,"vel":0.9},
+        {"t":110.75,"dur":0.22,"note":45,"vel":0.738}, {"t":111.0,"dur":0.72,"note":52,"vel":0.9}, {"t":111.75,"dur":0.22,"note":52,"vel":0.738}
+      ]
+    },
+    {
+      "name": "尾声钢琴",
+      "instrument": "piano.grand",
+      "gain_db": -0.5,
+      "pan": 0.1,
+      "reverb": 0.42,
+      "notes": [
+        {"t":112.0,"dur":1.0,"note":81,"vel":0.55}, {"t":113.0,"dur":0.5,"note":79,"vel":0.55}, {"t":113.5,"dur":1.5,"note":77,"vel":0.55}, {"t":115.0,"dur":3.5,"note":74,"vel":0.55}
+      ],
+      "chords": [
+        {"t":120.0,"dur":8.0,"chord":"Dm","voicing":"open","octave":3,"vel":0.45,"strum":0.05}
+      ]
+    },
+    {
+      "name": "八音盒星点",
+      "instrument": "music_box",
+      "pan": 0.25,
+      "gain_db": -2.5,
+      "reverb": 0.5,
+      "notes": [
+        {"t":116.0,"dur":0.5,"note":86,"vel":0.45}, {"t":116.5,"dur":0.5,"note":84,"vel":0.45}, {"t":117.0,"dur":1.0,"note":81,"vel":0.45}, {"t":118.0,"dur":2.0,"note":77,"vel":0.45}
+      ]
+    }
+  ]
+}
