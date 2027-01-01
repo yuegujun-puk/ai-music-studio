@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from .theory import (note_to_midi, duration_beats, roman_to_chord, guitar_voicing, motif_transform,
-                     arpeggiate, chord_notes, snap_to_scale)
+                     arpeggiate, chord_notes, snap_to_scale, colorize_chord, bassline_from_chords,
+                     _resolve_chord_symbols)
 from .compiler import time_beats, parse_drum_step_char, VEL_CHARS
 
 
@@ -87,6 +88,42 @@ class TrackBuilder:
 
     def roman(self, romans: list, start=None, dur=None, repeat: int = 1, **kw) -> "TrackBuilder":
         return self.chords(romans, start=start, dur=dur, repeat=repeat, roman=True, **kw)
+
+    def progression(self, source, start=None, dur=None, repeat: int = 1, color: bool = False,
+                    color_style: str = "anime", roman: bool = False, octave: int | None = 3,
+                    voicing: str | None = "open", vel: float | None = 0.7, strum=None,
+                    arp=None, **extra) -> "TrackBuilder":
+        """Add a harmonic progression by named preset ('royal_road', 'hope_lift', '王道', ...),
+        list of roman numerals, or list of explicit chord symbols.
+        color=True upgrades plain triads via theory.colorize_chord (anime/lush/jazz).
+        arp (str or dict, e.g. 'updown' or {'pattern':'up','step':0.25,'octaves':2}) sets track-level arpeggiator
+        so put arpeggiated parts on their own dedicated track. Inherits compiler smooth voice_lead by default.
+        """
+        chord_syms = _resolve_chord_symbols(source, self.p.key, color=color, color_style=color_style)
+        step_b = time_beats(dur, self.p.bpb) if dur is not None else self.p.bpb
+        self.chords(chord_syms, start=start, dur=step_b, repeat=repeat, roman=False,
+                    voicing=voicing, octave=octave, vel=vel, strum=strum, **extra)
+        self._apply_arp(arp)
+        return self
+
+    def _apply_arp(self, arp):
+        if arp:
+            self.d["arp"] = arp if isinstance(arp, dict) else {"pattern": str(arp)}
+        return self
+
+    def bassline(self, source, start=None, dur=None, repeat: int = 1, style: str = "root5",
+                 octave: int = 2, vel: float = 0.85) -> "TrackBuilder":
+        """Generate a bassline following a progression (named preset, roman numerals, or chord symbols).
+        style: whole / root5 / octave / gallop / walking / tumbao. Writes to track 'notes' and advances cursor.
+        """
+        step_b = time_beats(dur, self.p.bpb) if dur is not None else self.p.bpb
+        t0 = self.cursor if start is None else time_beats(start, self.p.bpb)
+        seq = bassline_from_chords(source, key=self.p.key, dur=step_b, start=t0,
+                                   repeat=repeat, style=style, octave=octave, vel=vel)
+        self.d.setdefault("notes", []).extend(seq)
+        n_chords = max(1, len(_resolve_chord_symbols(source, self.p.key)))
+        self.cursor = t0 + repeat * n_chords * step_b
+        return self
 
     def pattern(self, pattern, start=None, repeat: int = 1, step: float = 0.25, vel_scale: float = 1.0, **kw) -> "TrackBuilder":
         t_b = self.cursor if start is None else time_beats(start, self.p.bpb)
