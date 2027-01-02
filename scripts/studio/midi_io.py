@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 import struct
+from bisect import bisect_right
 from collections import deque
 from pathlib import Path
 
@@ -94,18 +95,40 @@ def write_score_midi(path: str | Path, score: dict, ref_bpm: float | None = None
     if fixed_channel is None:
         cond = _EventList()
         cond.meta(0, 0x03, b"Conductor")
-        cond.meta(0, 0x51, int(round(60_000_000 / ref_bpm)).to_bytes(3, "big"))
-        if tempo_map:
-            for tm in tempo_map:
-                b = float(tm.get("t", tm.get("beat", 0)))
-                bpm = float(tm["bpm"])
-                tick = b * tpq
-                cond.meta(tick, 0x51, int(round(60_000_000 / bpm)).to_bytes(3, "big"))
+        # MIDI has tempo steps, not ramps. Use the exact integrated time over each
+        # subinterval and invert the resulting clock for humanized note positions.
+        from .compiler import TempoMap
+        clock = TempoMap(ref_bpm, tempo_map, ts_num * 4.0 / ts_den)
+        points = {round(t*tpq) for t, _, _ in clock.pts}
+        for (t0, b0, _), (t1, b1, ramp) in zip(clock.pts, clock.pts[1:]):
+            if ramp and b0 != b1:
+                count = min(8192, math.ceil((t1-t0)*16))
+                points.update(round((t0+(t1-t0)*j/count)*tpq) for j in range(1, count))
+        ticks = sorted(points)
+        seconds = [0.0]
+        rates = []
+        for i, tick in enumerate(ticks):
+            if i+1 < len(ticks):
+                dt = ticks[i+1]-tick
+                us = round((clock.beat_to_sec(ticks[i+1]/tpq)-seconds[i])*1e6*tpq/dt)
+            else:
+                us = round(60_000_000 / clock.pts[-1][1])
+            us = max(1, min(0xffffff, us))
+            cond.meta(tick, 0x51, us.to_bytes(3, 'big'))
+            rates.append(us / (1e6*tpq))
+            if i+1 < len(ticks):
+                seconds.append(seconds[i]+dt*rates[i])
         cond.meta(0, 0x58, bytes([ts_num, max(1, int(round(math.log2(ts_den)))), 24, 8]))
         tracks_out.append(cond.build_track())
 
     def sec_to_ref_tick(sec):
         return round(sec * ref_bpm / 60.0 * tpq)
+
+    def performed_tick(sec):
+        if fixed_channel is not None or for_soundfont:
+            return sec_to_ref_tick(sec)
+        i = max(0, bisect_right(seconds, sec)-1)
+        return ticks[i] + round((sec-seconds[i])/rates[i])
 
     for ti, tr in enumerate(score.get("tracks", [])):
         notes = tr.get("_compiled_notes", [])
@@ -165,9 +188,9 @@ def write_score_midi(path: str | Path, score: dict, ref_bpm: float | None = None
             vel = max(1, min(127, int(round(n.get("vel", 0.8) * 127))))
             t0s = float(n.get("sec", 0.0))
             durs = float(n.get("sec_dur", 0.5))
-            if fixed_channel is not None or for_soundfont:
-                t0_tick = sec_to_ref_tick(t0s)
-                t1_tick = max(t0_tick + 1, sec_to_ref_tick(t0s + durs))
+            if 'sec' in n and 'sec_dur' in n:
+                t0_tick = performed_tick(t0s)
+                t1_tick = max(t0_tick + 1, performed_tick(t0s + durs))
             else:
                 t0_tick = round(n["t"] * tpq)
                 t1_tick = max(t0_tick + 1, round((n["t"] + n["dur"]) * tpq))
@@ -179,31 +202,34 @@ def write_score_midi(path: str | Path, score: dict, ref_bpm: float | None = None
                 bend = float(note_to_midi(n["slide_to"]) - pitch)
                 portion = float(n.get("slide_portion", 0.6))
             if abs(bend) > 0.01 and not is_drum:
-                is_ref = (fixed_channel is not None or for_soundfont)
-                t0_rb = (t0s * ref_bpm / 60.0) if is_ref else n["t"]
-                dur_rb = (durs * ref_bpm / 60.0) if is_ref else n["dur"]
-                _emit_pitch_curve(el, ch, t0_rb, dur_rb * min(1.5, max(0.05, portion)), 0.0, bend, bend_range, ref_bpm, tpq)
+                t0_rb = t0_tick / tpq
+                dur_rb = max(0, t1_tick - t0_tick - 1) / tpq
+                _emit_pitch_curve(el, ch, t0_rb, dur_rb * min(1.0, max(0.05, portion)), 0.0, bend, bend_range, ref_bpm, tpq)
+                el.pitch_bend(t1_tick, ch, 8192)
             # Gentle vibrato via pitch wheel for sustained synth/lead notes when requested
             vib = n.get("vibrato")
             if vib and not is_drum and isinstance(vib, (int, float)) and vib > 0.02 and durs > 0.45:
-                is_ref = (fixed_channel is not None or for_soundfont)
-                n_v = min(80, int(durs / 0.05))
-                base_t_sec = t0s if is_ref else n["t"] * 60.0 / ref_bpm
-                dur_sec_v = durs if is_ref else n["dur"] * 60.0 / ref_bpm
+                n_v = min(160, int(durs / 0.025))
+                base_t_sec = t0s
+                dur_sec_v = durs
+                el.pitch_bend(t1_tick, ch, 8192)
                 for k in range(1, n_v + 1):
                     dt = k * (dur_sec_v * 0.85) / n_v
                     depth = float(vib) * 0.28 * min(1.0, (dt - 0.15) / 0.3) if dt > 0.15 else 0.0
-                    tick = sec_to_ref_tick(base_t_sec + dt)
-                    val = 8192 + int(round(max(-1.0, min(1.0, depth * math.sin(2 * math.pi * 5.4 * dt) / bend_range)) * 8191))
+                    tick = performed_tick(base_t_sec + dt)
+                    if abs(bend) > 0.01 and dt < durs * portion:
+                        continue
+                    semis = bend + depth * math.sin(2 * math.pi * 5.4 * dt)
+                    val = 8192 + int(round(max(-1.0, min(1.0, semis / bend_range)) * 8191))
                     el.pitch_bend(tick, ch, val)
         # Reset pitch wheel at end of track
-        last_tick = el.events[-1][0] if el.events else 0
+        last_tick = max((e[0] for e in el.events), default=0)
         el.pitch_bend(last_tick + tpq // 4, ch, 8192)
         # Pad EOT with tail beats so FluidSynth renders full release/decay tail
         if fixed_channel is not None or for_soundfont:
             total_beats = float(score.get("_total_beats_with_tail", score.get("beats", 64) + 8))
-            end_tick = max(sec_to_ref_tick(float(score.get("_tail_pad_sec", 4.0)) + 0.0),
-                           int(round(total_beats * (60.0 / ref_bpm) * tpq)))
+            end_tick = max(last_tick + sec_to_ref_tick(float(score.get('_tail_pad_sec', 4.0))),
+                           round(total_beats * tpq))
             # Ensure EOT beyond last event
             end_tick = max(end_tick, (el.events[-1][0] if el.events else 0) + 1)
         else:
@@ -379,6 +405,7 @@ def read_midi(path: str | Path, key_hint: str = "C major", bpm_fallback: float =
                                    "instrument": preset, "notes": nlist})
     score = {
         "title": Path(path).stem + " (MIDI import)",
+        "expressive": False, "auto_balance": False,
         "bpm": round(base_bpm, 3),
         "time_signature": time_sig,
         "key": key_hint,

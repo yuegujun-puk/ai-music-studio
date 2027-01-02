@@ -923,8 +923,10 @@ def bassline_from_chords(source, key: str = "C major", dur: float | None = 4.0, 
     def roots_for(idx_in_rep: int) -> tuple[int, int]:
         cur = symbols[idx_in_rep % len(symbols)]
         nxt = symbols[(idx_in_rep + 1) % len(symbols)]
-        c_pc, _ = _chord_pitch_classes(cur)
-        n_pc, _ = _chord_pitch_classes(nxt)
+        c_pc, _, bass = parse_chord(cur)
+        n_pc, _, next_bass = parse_chord(nxt)
+        c_pc = c_pc if bass is None else bass
+        n_pc = n_pc if next_bass is None else next_bass
         base = (octave + 1) * 12 + c_pc
         base = clamp_bass(base)
         nbase = (octave + 1) * 12 + n_pc
@@ -939,7 +941,14 @@ def bassline_from_chords(source, key: str = "C major", dur: float | None = 4.0, 
     for _ in range(repeat):
         for ci in range(len(symbols)):
             root, next_root = roots_for(ci)
-            fifth = root + 7
+            chord_root, intervals, _ = parse_chord(symbols[ci])
+            # Use actual chord tones, including diminished fifths and slash chords.
+            def upper_tone(choices):
+                iv = next((v for v in choices if v in intervals), 0)
+                return root + ((chord_root + iv - root) % 12)
+            fifth = upper_tone((7, 6, 8))
+            if fifth == root:
+                fifth = upper_tone((0,))
             eighth = root + 12
             st = style.lower()
             if st == "whole":
@@ -974,18 +983,17 @@ def bassline_from_chords(source, key: str = "C major", dur: float | None = 4.0, 
                         pos = step_b
                     idx_s += 1
             elif st == "walking":
-                n_beats = max(2, int(round(step_b)))
-                _, ivs, _ = parse_chord(symbols[ci])
-                third = root + (3 if 3 in ivs else (4 if 4 in ivs else 3))
+                n_beats = max(1, int(round(step_b)))
+                third = upper_tone((3, 4, 5, 2))
                 tones = [root, third, fifth]
                 for b in range(n_beats):
-                    if b == n_beats - 1:
+                    if b and b == n_beats - 1:
                         # Chromatic approach from below or above to next root
                         cand = next_root + (1 if (ci % 2 == 0) else -1)
                         note = cand
                     else:
                         note = tones[b % len(tones)]
-                    out.append({"t": round(t_cursor + b, 4), "dur": 0.92, "note": note, "vel": round(vel * (0.95 if b == 0 else 0.84), 3)})
+                    out.append({"t": round(t_cursor + b, 4), "dur": round(min(1.0, step_b-b) * 0.92, 4), "note": note, "vel": round(vel * (0.95 if b == 0 else 0.84), 3)})
             elif st == "tumbao":
                 pattern = [(0.0, 1.2, root), (1.5, 0.8, fifth), (2.5, 0.7, root), (3.5, 0.45, fifth)]
                 for off, ln, note in pattern:

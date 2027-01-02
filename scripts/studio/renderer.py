@@ -16,6 +16,7 @@ import numpy as np
 import soundfile as sf
 
 from . import fx, synth
+from .performance import lead_windows
 from .analyze import analyze_audio, analyze_stem_levels, validate_score
 from .compiler import compile_score, attach_tempo_map
 from .midi_io import write_score_midi, read_midi
@@ -110,8 +111,8 @@ def _render_sf2_track(track: dict, score: dict, sf2_path: str, fluidsynth_bin: s
     sr = int(score["sample_rate"])
     n_samples = int(round(score["duration_sec"] * sr))
     safe_id = re.sub(r"[^a-zA-Z0-9]+", "_", track["name"])[:30] or "track"
-    mid_path = work_dir / f"sf2_{abs(hash(track['name'])) % 999999}_{safe_id}.mid"
-    wav_path = work_dir / f"sf2_{abs(hash(track['name'])) % 999999}_{safe_id}.wav"
+    mid_path = work_dir / f'sf2_{id(track)}_{safe_id}.mid'
+    wav_path = mid_path.with_suffix('.wav')
 
     adapter_tr = {
         "name": track["name"],
@@ -150,14 +151,24 @@ def _render_synth_track(track: dict, score: dict) -> np.ndarray:
     model = track["synth_model"]
     kit = track["kit"]
     cache = {}
-    angle = (float(np.clip(track["pan"], -1, 1)) + 1.0) * math.pi * 0.25
-    gl, gr = math.cos(angle) * math.sqrt(2.0), math.sin(angle) * math.sqrt(2.0)
+    # Extend keyboard gates under CC64, stopping at pedal-up or same-key retrigger.
+    gates = {}
+    if model in ('piano', 'epiano', 'ep_bell') and track['sustain_secs']:
+        next_hit = {}
+        for n in reversed(track['notes']):
+            off = n['sec'] + n['sec_dur']
+            for down, up, *_ in track['sustain_secs']:
+                if down <= off < up:
+                    stop = min(up, next_hit.get(n['midi'], up))
+                    gates[id(n)] = max(n['sec_dur'], stop - n['sec'])
+                    break
+            next_hit[n['midi']] = n['sec']
 
     for idx, n in enumerate(track["notes"]):
         start = int(round(n["sec"] * sr))
         if start >= n_samples:
             continue
-        dur_s = float(n["sec_dur"])
+        dur_s = float(gates.get(id(n), n['sec_dur']))
         vel = float(n.get("vel", 0.8))
         pitch = int(n["midi"])
         if is_drum:
@@ -169,21 +180,19 @@ def _render_synth_track(track: dict, score: dict) -> np.ndarray:
             if key not in cache:
                 cache[key] = synth.synth_drum(voice, kit, vel, sr, pitch=int(p_pitch),
                                               dur_sec=dur_s if voice in ("drum_timpani", "drum_taiko", "kick_808") else None)
-            wave = cache[key]
-            # Per-hit human micro-accent so repeated cached samples aren't sterile
-            micro = 1.0 + 0.035 * math.sin(idx * 12.9898)
-            wave_use = wave * micro
-            pan_l, pan_r = 1.0, 1.0
+            wave_use = cache[key]
         else:
             bend = n.get("bend", 0.0)
             slide = str(n.get("slide_to", ""))
             palm = bool(n.get("palm_mute", False)) or n.get("articulation") in ("mute", "palm_mute")
-            key = (model, pitch, round(dur_s * 100), round(vel * 16), round(float(bend), 2), slide, palm,
+            key = (model, pitch, round(dur_s * 200), round(vel * 64), round(float(bend), 2), slide, palm,
+                   n.get('release'), n.get('detune_cents'), n.get('bend_portion'), n.get('slide_portion'),
                    n.get("vibrato") if isinstance(n.get("vibrato"), (int, float)) else str(n.get("vibrato")))
             if key not in cache:
                 cache[key] = synth.synth_note(model, pitch, dur_s, vel, sr, n)
             wave_use = cache[key]
-            pan_l, pan_r = 1.0, 1.0
+            if len(cache) > 128:
+                cache.pop(next(iter(cache)))
 
         if wave_use.ndim == 1:
             end = min(n_samples, start + len(wave_use))
@@ -222,11 +231,23 @@ def _process_track_fx(stereo: np.ndarray, track: dict, sr: int) -> np.ndarray:
     gain = fx.db_to_lin(track["gain_db"])
     angle = (float(np.clip(track["pan"], -1, 1)) + 1.0) * math.pi * 0.25
     gl, gr = math.cos(angle) * math.sqrt(2.0), math.sin(angle) * math.sqrt(2.0)
-    # Note: synth/drum stereo panning was already applied on placement; apply small balance correction on top
+    # Both backends render at center. Apply the track fader and pan only once.
     y = np.column_stack([y[:, 0] * gl * gain, y[:, 1] * gr * gain])
     if track.get("width", 1.0) != 1.0:
         y = fx.stereo_width(y, float(track["width"]))
     return y
+
+
+def _make_room(audio, windows, depth_db, sr):
+    """Smooth, shallow dips with 40 ms lookahead and 260 ms recovery. In-place on stereo stem."""
+    floor = fx.db_to_lin(-depth_db)
+    for start, end in windows:
+        a = min(len(audio), round(start*sr))
+        b = min(len(audio), round(end*sr))
+        lo, hi = max(0, a-round(0.04*sr)), min(len(audio), b+round(0.26*sr))
+        audio[lo:a] *= np.linspace(1, floor, a-lo, endpoint=False)[:, None]
+        audio[a:b] *= floor
+        audio[b:hi] *= np.linspace(floor, 1, hi-b, endpoint=False)[:, None]
 
 
 def render_score(score_in: dict, out_dir: str | Path, formats=("mp3", "wav"), stems: bool = False,
@@ -308,7 +329,7 @@ def render_score(score_in: dict, out_dir: str | Path, formats=("mp3", "wav"), st
             for fut in concurrent.futures.as_completed(futs):
                 tr, raw_n, used = fut.result()
                 tr["_engine_used"] = used
-                track_results[tr["name"]] = (tr, raw_n)
+                track_results[id(tr)] = raw_n
     finally:
         if not keep_workdir:
             shutil.rmtree(work_tmp, ignore_errors=True)
@@ -334,13 +355,15 @@ def render_score(score_in: dict, out_dir: str | Path, formats=("mp3", "wav"), st
     stem_lufs = {}
     rendered_track_infos = []
     master_cfg = compiled["master"]
+    windows = lead_windows(compiled['tracks'])
 
     for i, tr in enumerate(compiled["tracks"]):
         if tr.get("_skip"):
             continue
-        _, raw_n = track_results[tr["name"]]
-        # Re-apply track pan on placement? Synth placement already used track pan; avoid double panning by centering placement balance
+        raw_n = track_results.pop(id(tr))
         processed = _process_track_fx(raw_n, tr, sr)
+        if tr.get('duck_db', 0) > 0:
+            _make_room(processed, windows, tr['duck_db'], sr)
         sidechain_amt = float(tr.get("sidechain", 0.0))
         if sidechain_amt > 0.01 and kick_seconds:
             local_duck = 1.0 - (1.0 - duck_env) * min(1.0, sidechain_amt * 1.6)
@@ -362,11 +385,13 @@ def render_score(score_in: dict, out_dir: str | Path, formats=("mp3", "wav"), st
         rendered_track_infos.append({
             "name": tr["name"], "instrument": tr["instrument"], "engine": tr.get("_engine_used"),
             "is_drum": tr["is_drum"], "note_count": tr["note_count"], "gain_db": tr["gain_db"],
-            "lufs": stem_lufs[tr["name"]],
+            "lufs": stem_lufs[tr["name"]], "role": tr['role'],
+            "balance_db": tr.get('balance_db', 0), "duck_db": tr.get('duck_db', 0),
         })
 
     # Shared FX buses (reverb + tempo-synced ping-pong delay)
-    rev_in = rev_send_sum
+    # Keep sub-bass and low midrange out of the room and the feedback loop.
+    rev_in = fx.apply_eq(rev_send_sum, {'low_cut': 150, 'high_cut': 9500}, sr)
     if float(np.max(np.abs(rev_in))) > 1e-7:
         wet_rev = fx.reverb_send(rev_in, room_size=master_cfg["reverb_size"], damping=master_cfg["reverb_damping"],
                                  predelay_ms=master_cfg["reverb_predelay_ms"], sr=sr) * 4.2
@@ -376,7 +401,8 @@ def render_score(score_in: dict, out_dir: str | Path, formats=("mp3", "wav"), st
 
     delay_time_sec = master_cfg["delay_beats"] * 60.0 / float(compiled["bpm"])
     if float(np.max(np.abs(del_send_sum))) > 1e-7:
-        wet_del = fx.delay_send(del_send_sum, delay_time_sec, feedback=master_cfg["delay_feedback"], sr=sr) * 0.72
+        delay_in = fx.apply_eq(del_send_sum, {'low_cut': 180, 'high_cut': 7400}, sr)
+        wet_del = fx.delay_send(delay_in, delay_time_sec, feedback=master_cfg["delay_feedback"], sr=sr) * 0.72
         wet_del = _fit_length(wet_del, n_samples)
     else:
         wet_del = np.zeros((n_samples, 2))

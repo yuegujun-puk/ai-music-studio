@@ -7,6 +7,18 @@ description: "创作、编曲、混音并渲染纯音乐（Instrumental，无人
 
 这是一个真正能**写出乐谱、多轨混音、母带处理并导出音频与 MIDI** 的工作室技能，而不只是文本建议。所有音乐均为纯音乐（无演唱人声；`pad.choir` 是无歌词的和声铺底音色）。
 
+## 先把歌写好，再加乐器（每次创作先执行）
+
+**不要按乐器清单逐轨从头写到尾。** 用户要的是能哼出来的音乐。除非明确要求复调、齐奏、持续律动或极简氛围，按以下顺序创作。简短请求也照做，不必向用户输出过程。
+
+1. **先写一条时间轴。** 每段只记「小节范围 / 和弦 / 主角 / 留白 / 进入和撤出的乐器」。段落起拍由前面小节数累加，4/4 每小节 4 拍，6/8 为 3 拍。全曲只维护一份进行，各声部共用它，别给贝斯和铺底各编一套根音。`section()` 只是标记。
+2. **先写 4～8 小节主旋律，唱得通才扩写。** 先做 2 小节问句，保留标志节奏写答句；强拍长音优先当前和弦音，经过音、倚音要有去处。跳进后试着反向级进。每句挑一个重音，留出半拍到两拍换气；别用连续等长八分音符爬音阶。回归时保留句首，只改句尾、节奏或音区中的一项。最后一句解决到稳定音，别把循环硬截断。
+3. **逐层加，随时减。** 开头只让主角和一种伴奏说话。主奏 `role='lead'`，回答 `counter` 在主奏换气时进入；`harmony` 柱式和弦与 `arp` 分解通常二选一。贝斯 `bass` 先用长音锁底鼓，其他声部别在同一低八度堆三度。`pad` 只在需要拉开空间时进，别复制整轨钢琴。通常同时 3～5 个角色足够；高潮先减后加，优先提高旋律重心或改变节奏，别只加音量。纯钢琴、环境音乐或指定风格不强塞鼓和贝斯。
+4. **让工具管微差，让作曲管表情。** 每轨明确写 `role`。`expressive=True`、`auto_balance=True` 默认开；不要再给每个音独立随机错拍。用分句 `vel` 描出段落变化，低动态段约 0.5～0.65，展开约 0.7～0.85，重音少量更强。无特殊效果不要整段踩踏板，每次换和声松开。电子音乐需严格网格就给对应轨 `humanize=0`。
+5. **先查谱再渲染。** `validate` 的 `valid` 只说明能编译。读 `issues` 的小节和轨名：`low_cluster` 先去低音重复，`double_lead` 先错开主副句，`melody_rub` 检查持续半音，`no_rest` 先删音；有意的不协和可保留。修完再查。若能试听，先听主奏+贝斯，再听全曲，听不清主角就静音最忙的伴奏重比；不能试听不要声称听过。
+
+**第一次写或模型容易跑偏时，优先读 `examples/phrase_first.py`。** 这是完整 16 小节原创示例，可借用时间轴和 API，换成这次请求的新旋律、和声与配器，不要每次输出同一首。
+
 ## 一、核心能力速览
 
 - **乐器与音色**：110+ 预设（原声/电钢琴、古典/民谣木吉他、清音/过载/失真/金属/Djent 电吉他、Slap/指弹/拨片/合成/808 贝斯、弦乐群与独奏提琴、铜管/萨克斯、长笛/尺八、古筝/西塔琴/卡林巴、管风琴、八音盒/马林巴、Supersaw/Square/Saw Lead、Choir Pad、8-bit 芯片音色等），11 套鼓组与 60+ 鼓件名。完整列表见 `references/instruments.md` 或运行 `instruments --all`。
@@ -25,7 +37,7 @@ description: "创作、编曲、混音并渲染纯音乐（Instrumental，无人
    python3 <技能目录>/scripts/music_studio.py env
    ```
    如果 `sf2_ready: false` 但想要采样音色，运行 `bash <技能目录>/scripts/install_deps.sh` 安装 FluidSynth 与 GM SoundFont；装不上也没关系，内置合成引擎可以直接出完整作品。
-2. **先听现成 Demo 或直接出活**：用户只想快速听效果时，直接渲染内置曲谱模板（见下方第五节），不需要从零写。
+2. **区分试听与创作**：只在用户明确要听内置 Demo 时直接渲染模板。要求创作时先做主旋律与段落设计，示例只参考技法。
 3. **作曲与编曲**：根据用户指定的风格、情绪、时长或乐器要求创作。用户没给细节时**自己做主**（别反问一堆问题），选择合适 BPM、调式与段落结构（建议 40 秒～2 分钟的完整多段式作品，避免 8 秒碎片）。
    - **写之前先定四件事**：① 核心动机（2–6 个音 + 标志性节奏）② 调式与主和弦色彩（参考 `references/theory.md` 第二、三节）③ 和声进行（直接用 `PROGRESSIONS` 里的命名进行或罗马数字）④ 段落情绪曲线（铺垫→展开→异变→高潮→余韵，高潮可升调或先静默再爆发）。
    - **想做米哈游 / 原神 / 崩坏 / 星铁 / 绝区零 / 二次元游戏音乐风格**：**先读 `references/hoyomix.md`**（或其中对应地区/作品小节）获取调式、配器替代表与配方代码，不要只凭印象堆“钢琴+弦乐”。
@@ -53,7 +65,7 @@ description: "创作、编曲、混音并渲染纯音乐（Instrumental，无人
 
 ## 三、推荐作曲方式：Python 编曲构建器（适合多段落与独奏）
 
-在临时工作目录写一个 `compose_song.py`（用 `PYTHONPATH` 指向技能 `scripts/` 目录或直接 `sys.path.insert`）：
+完整作品参考 `examples/phrase_first.py`。下方是分散的 API 用法片段，不是完整成曲，不要把未填满的段落或一直重复的 Riff 原样交付。在临时目录写 `compose_song.py`（通过 `PYTHONPATH` 或 `sys.path.insert` 指向技能 `scripts/`）：
 
 ```python
 import sys
@@ -76,7 +88,7 @@ dr.notes([{"t": 30, "drum": "high_tom", "vel": 0.9}, {"t": 30.25, "drum": "mid_t
           {"t": 30.5, "drum": "low_tom", "vel": 0.9}, {"t": 31, "drum": "crash", "vel": 1.0}])
 
 # 4. 钢琴：罗马数字进行（自动按拍位顺序展开），和弦扫弦错位 strum + 延音踏板
-keys = p.track("钢琴", "piano.grand", pan=0.15, reverb=0.3)
+keys = p.track("钢琴", "piano.grand", role='harmony', pan=0.15, reverb=0.3)
 keys.roman(["i", "VI", "III", "VII"], start=0, dur=4, repeat=3, voicing="open", octave=3, vel=0.65, strum=0.02)
 for b in range(1, 9):
     keys.sustain(b, 1)
@@ -90,14 +102,14 @@ bass = p.track("贝斯", "bass.pick", gain_db=0)
 bass.melody([("D2", 1), ("D2", 0.5), ("D3", 0.5), ("A2", 1), ("D2", 1)], start=32, vel=0.85)
 
 # 7. 带推弦和揉弦的电吉他 Solo：建议 engine="synth" + amp 音箱
-solo = p.track("Solo吉他", "guitar.lead", engine="synth", amp="lead_drive", gain_db=-2, delay=0.35)
+solo = p.track("Solo吉他", "guitar.lead", role='lead', mono=True, engine="synth", amp="lead_drive", gain_db=-2, delay=0.18)
 solo.notes([
     {"t": 32, "dur": 2, "note": "A4", "bend": 3, "bend_portion": 0.2, "vibrato": 0.6, "vel": 0.95},
     {"t": 34, "dur": 1, "note": "D5", "slide_to": "F5", "vel": 0.9},
 ])
 
-# 8. 铺底 Pad 开底鼓侧链泵感，主旋律/点缀自由写
-p.track("Pad", "pad.warm", gain_db=-4, sidechain=0.6).roman(["i", "VI", "III", "VII"], dur=4, repeat=4)
+# 8. 可选：只在转场两小节托住长音，不复制钢琴全段
+p.track("Pad", "pad.warm", role='pad', gain_db=-5, sidechain=0.25).at(7).melody([('F4', 3.5), ('r', 0.5), ('G4', 3)], vel=0.48)
 
 p.save("score.json")
 ```

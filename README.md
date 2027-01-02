@@ -4,6 +4,21 @@
 
 一个面向 AI Agent（CodeBuddy / WorkBuddy / Claude Code 等兼容技能目录的工具）的**纯音乐（Instrumental）作曲、编曲、混音与母带技能**。AI 不只是写提示词，而是直接调用本地多乐器工具链写出完整乐曲，并导出可听的音频、MIDI、分轨与可视化播放器。
 
+## 先听一首疏密有别的原创示例
+
+安装依赖后，在项目根目录执行：
+
+```bash
+python3 examples/phrase_first.py
+python3 scripts/music_studio.py validate phrase_first.json
+python3 scripts/music_studio.py render phrase_first.json -o out/phrase_first --formats wav,mp3 --stems
+```
+
+`examples/phrase_first.py` 用同一条和声线安排 16 小节《潮水退后》：先长笛与钢琴，第二段在笛声留白处加电钢回应与节奏组，第三段变奏，末段撤鼓渐慢。想对比自己的旧曲，直接重新渲染原 JSON 即可；建议标注轨道 `role`，尤其是 `lead`、`counter` 与 `harmony`。用相同响度比较，避免只挑更响的版本。
+
+- `expressive` 和 `auto_balance` 是默认开启的顶层开关，可分别关闭做演奏/混音对照。`humanize: 0` 可单独保留某一轨的严格节拍；柱式和弦要保留原位用 `voice_lead: false`。详见 `references/schema.md`。
+- `validate` 和 `analysis.json` 提示低音区挤压、主旋律半音摩擦、双主奏及长句无休止等问题。提示不是禁令，刻意的紧张音、齐奏可以保留。`analysis.json` 分轨会列出角色、静态补偿 `balance_db` 与让位深度 `duck_db`。MIDI 保留演奏拍点、力度和扫弦，不包含音频效果和动态让位包络。
+
 ## 核心能力
 
 - **双引擎音源**
@@ -72,7 +87,7 @@ python3 scripts/music_studio.py instruments --amps
 
 # 校验并渲染乐谱（输出 MP3、WAV、MIDI、分轨和 preview.html）
 python3 scripts/music_studio.py validate song.json
-python3 scripts/music_studio.py render song.json --stems --formats mp3,wav
+python3 scripts/music_studio.py render song.json -o out/song --stems --formats mp3,wav
 
 # 渲染内置示范模板：liyue_crimson_thunder / neon_rain / lofi_cafe / starlit_piano
 python3 scripts/music_studio.py demo --list

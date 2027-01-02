@@ -430,7 +430,7 @@ def _mallet_keys(model: str, f: float, pitch: int, dur_sec: float, vel: float, s
         env[atk_mask] = t[atk_mask] / 0.0025
         y *= env
         peak = np.max(np.abs(y)) + 1e-12
-        return y / peak * (0.32 + 0.48 * v)
+        return y / peak * (0.08 + 0.72 * v)
 
     if model in ("epiano", "ep_bell"):
         ratio_bell = 14.0 if model == "ep_bell" else 10.0
@@ -441,7 +441,7 @@ def _mallet_keys(model: str, f: float, pitch: int, dur_sec: float, vel: float, s
         env = _soft_gate(t, gate, 0.004, 0.28)
         y = (carr * 0.85 + bell_mod + 0.25 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / 0.9)) * env * trem
         peak = np.max(np.abs(y)) + 1e-12
-        return y / peak * (0.4 + 0.5 * v)
+        return y / peak * (0.12 + 0.78 * v)
 
     if model == "bell":
         partials = [(1.0, 1.0, 2.8), (2.0, 0.45, 1.9), (2.756, 0.35, 1.3), (4.07, 0.2, 0.8), (5.404, 0.12, 0.45)]
@@ -463,17 +463,22 @@ def _mallet_keys(model: str, f: float, pitch: int, dur_sec: float, vel: float, s
 def _acoustic_fallback(model, f, gate, vel, sr, t, env_fn, rng, note):
     v = _vel_curve(vel)
     n_tot = len(t)
-    det_list = [-6, -2, 2, 6] if model in ("strings", "strings_slow") else [-3, 0, 4]
+    # A slight pitch settling at onset, delayed vibrato and a moving breath/bow envelope.
+    rate = rng.uniform(4.85, 5.45)
+    depth = float(note.get('vibrato', 0.22 if model == 'flute' else 0.32))
+    vibrato = np.sin(2*np.pi*rate*t + rng.uniform(0, 2*np.pi)) * np.clip((t-0.16)/0.32, 0, 1)
+    phase = np.cumsum(f * (1 + 0.009*depth*vibrato - 0.003*np.exp(-t/0.035))) / sr
+    det_list = [-6, -2, 2, 6] if model in ('strings', 'strings_slow') else [-2, 0, 2]
     osc = np.zeros(n_tot)
-    for d in det_list:
-        vibrato = 1.0 + (0.003 if model != "flute" else 0.005) * np.sin(2 * np.pi * 5.4 * t) * np.minimum(1.0, t / 0.3)
-        osc += _saw(np.cumsum(f * (2 ** (d / 1200.0)) * vibrato) / sr + rng.random()) * (1.0 / len(det_list))
+    if model not in ('flute', 'organ', 'reed'):
+        for d in det_list:
+            osc += _saw(phase * (2 ** (d / 1200.0)) + rng.random()) / len(det_list)
     if model in ("brass", "brass_solo"):
         fc = 500.0 + 2600.0 * v * np.minimum(1.0, t / 0.07) * np.exp(-np.maximum(0, t - 0.06) / 0.5)
         osc = _svf_sr(osc, fc, 1.2, 0, float(sr))
         atk = 0.045
     elif model in ("strings", "strings_slow", "strings_solo"):
-        fc = np.full(n_tot, 2200.0)
+        fc = np.full(n_tot, 1250.0 + 1450 * v)
         osc = _svf_sr(osc, fc, 0.7, 0, float(sr))
         atk = min(0.5, max(0.04, gate * 0.2)) if model == "strings_slow" else 0.12
     elif model == "organ":
@@ -482,14 +487,19 @@ def _acoustic_fallback(model, f, gate, vel, sr, t, env_fn, rng, note):
         osc *= 1.0 - 0.15 * np.sin(2 * np.pi * 6.2 * t)
         atk = 0.008
     elif model == "flute":
-        osc = 0.8 * np.sin(2 * np.pi * f * t) + 0.15 * np.sin(4 * np.pi * f * t) + rng.normal(0, 0.03, n_tot)
+        breath = _lp(rng.normal(0, 1, n_tot), 4800, sr)
+        osc = (0.84 * np.sin(2*np.pi*phase) + (0.05+0.16*v)*np.sin(4*np.pi*phase)
+               + 0.055*v*np.sin(6*np.pi*phase) + breath*(0.013 + 0.07*np.exp(-t/0.065)))
         atk = 0.06
     else:  # reed
-        osc = _pulse(f * t, 0.42)
+        osc = _pulse(phase, 0.42)
         osc = _svf_sr(osc, np.full(n_tot, 1800.0), 1.5, 0, float(sr))
         atk = 0.04
-    env = env_fn(t, gate, atk, 0.35)
-    return osc * env * (0.35 + 0.45 * v)
+    env = env_fn(t, gate, min(atk, gate*0.48), min(0.35, 0.12 + gate*0.28))
+    if model != 'organ':
+        progress = np.minimum(1, t/gate)
+        env *= 0.91 + 0.13*np.sin(np.pi*progress) - 0.055*progress
+    return osc * env * (0.13 + 0.67 * v)
 
 
 # ---------------- Synthesized drum voices ----------------

@@ -7,7 +7,7 @@ from pathlib import Path
 from .theory import (note_to_midi, duration_beats, roman_to_chord, guitar_voicing, motif_transform,
                      arpeggiate, chord_notes, snap_to_scale, colorize_chord, bassline_from_chords,
                      _resolve_chord_symbols)
-from .compiler import time_beats, parse_drum_step_char, VEL_CHARS
+from .compiler import time_beats, parse_pattern_map
 
 
 class TrackBuilder:
@@ -84,6 +84,7 @@ class TrackBuilder:
                 entry.update(extra)
                 out.append(entry)
                 pos += step_b
+        self.cursor = pos
         return self
 
     def roman(self, romans: list, start=None, dur=None, repeat: int = 1, **kw) -> "TrackBuilder":
@@ -130,11 +131,8 @@ class TrackBuilder:
         out = self.d.setdefault("drums", [])
         out.append({"t": round(t_b, 6), "pattern": pattern, "repeat": repeat, "step": step, "vel_scale": vel_scale, **kw})
         # Advance cursor by pattern duration for chaining convenience
-        if isinstance(pattern, dict):
-            longest = max(len(str(s).replace(" ", "")) for v in pattern.values() for s in (v if isinstance(v, list) else [v]))
-        else:
-            longest = max(len(seg.split(":", 1)[1].replace(" ", "")) for seg in str(pattern).split("|") if ":" in seg)
-        self.cursor = t_b + repeat * longest * step
+        longest = max((len(s) for vals in parse_pattern_map(pattern).values() for s in vals), default=16)
+        self.cursor = t_b + repeat * int(kw.get('cycle_steps', longest)) * step
         return self
 
     def fill(self, pattern, bar: float, step: float = 0.25, **kw) -> "TrackBuilder":
@@ -197,6 +195,8 @@ class Project:
         self.bpb = self.ts[0] * 4.0 / self.ts[1]
         self.style = style
         self.seed = seed
+        self.performance = {k: master_kwargs.pop(k) for k in ('expressive', 'auto_balance', 'swing', 'humanize')
+                            if k in master_kwargs}
         self.master = dict(master_kwargs)
         self._tracks = []
         self._sections = []
@@ -226,6 +226,7 @@ class Project:
             "title": self.title, "bpm": self.bpm, "key": self.key,
             "time_signature": self.ts, "seed": self.seed, "tracks": self._tracks,
         }
+        d.update(self.performance)
         if self.style:
             d["style"] = self.style
         if self.master:

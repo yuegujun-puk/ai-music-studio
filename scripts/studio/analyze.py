@@ -7,6 +7,7 @@ import numpy as np
 from scipy import signal
 
 from . import fx
+from .arrangement import arrangement_issues
 from .presets import resolve_instrument
 from .theory import parse_key
 
@@ -124,7 +125,11 @@ def analyze_stem_levels(stem_rms_lufs: dict[str, float]) -> list[dict]:
 
 def validate_score(score_in: dict, compiled: dict | None = None) -> list[dict]:
     issues = []
-    tracks = compiled.get("tracks", []) if compiled else score_in.get("tracks", [])
+    if compiled is None:
+        from .compiler import compile_score
+        compiled = compile_score(score_in)
+    tracks = compiled['tracks']
+    issues.extend(arrangement_issues(compiled))
     try:
         key_pc, _, scale = parse_key(score_in.get("key", "C major"))
         key_pcs = {(key_pc + i) % 12 for i in scale}

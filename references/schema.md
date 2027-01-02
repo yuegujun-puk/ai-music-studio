@@ -22,6 +22,9 @@
 | `key` | string | `"C major"` | 调式，如 `"D minor"`, `"F major"`, `"C dorian"`, `"A minor_pentatonic"`, `"D miyako_bushi"`（都节）, `"E hijaz"`（希贾兹）, `"C harmonic_major"`, `"C double_harmonic"`, `"C lydian_dominant"` 等；完整列表见 `references/theory.md` 或 `studio.theory.SCALE_INTERVALS`；用于罗马数字和弦解析与调内检查 |
 | `sample_rate` | int | 44100 | 44100 或 48000 |
 | `seed` | int | 42 | 随机种子，固定后 humanize/微差可复现 |
+| `expressive` | bool | true | 自动乐句表现总开关。关掉不影响写明的 swing/strum。 |
+| `auto_balance` | bool | true | 有主奏时给伴奏轻微降推子，主奏发声时再衰减 1.6–2.4 dB，句间恢复；有贝斯且伴奏未写 eq 时适度低切。导入 MIDI 默认关闭本项和 expressive。 |
+| `humanize` / `swing` | number | 0.10 / 0 | 各轨默认值，轨道同名参数优先。上述开关也可传给 Project，不写入 master。 |
 | `tempo_map` | array | 无 | 变速表，如 `[{"t": 64, "bpm": 140}, {"t": 96, "bpm": 70}]`（`t` 为拍位，也支持 `"bar": 17`）。音频与 MIDI 均自动按变速表精确对齐。加 `"ramp": true` 表示从前一个速度线性渐变到此速度（可做 ritardando 渐慢） |
 | `sections` | array | 无 | 段落标记，用于播放器段落跳转按钮：`[{"name":"Intro","bars":4}, ...]`（按顺序累计）或带 `"start": 拍位` 指定 |
 | `master` | object | 见下表 | 母带与全局总线设置 |
@@ -66,7 +69,8 @@
 | `width` | 轨道立体声宽度倍率（默认 1.0） |
 | `mute` / `solo` | 布尔值。只要有任一轨 `solo: true`，非独奏轨全部静音（静音轨不渲染进混音音频，但完整音符仍会写入 score.mid 方便在 DAW 中继续编辑） |
 | `transpose` | 整轨移调半音数（如 `12` 高八度叠一层，`7` 五度叠层） |
-| `humanize` | 人性化偏移 `0`–`1`（默认 0.04：轻微毫秒级提前/滞后与力度浮动）。完全机械电子乐可设 `0`，爵士/原声可设 `0.08`–`0.15` |
+| `role` | `lead` 主奏、`counter` 回答、`harmony` 和弦、`arp` 分解、`pad` 铺底、`bass` 低音、`neutral` 中性；鼓轨自动为 `drums`。省略时按名称、乐器、和弦等推断，建议主动标注。 |
+| `humanize` | `0`–`1`，默认 `0.10`，支持顶层和轨道覆盖。按拍号重音、乐句起伏、句尾收音、共享拍点和轨内微偏移演奏。设 `0` 关闭该轨自动演奏处理，保留手写力度、swing 与 strum。 |
 | `swing` | 摇摆度 `0`–`1`（默认 0 = 直拍；`0.3` 轻摇摆；`0.6` 明显爵士摇摆；`1.0` 三连音摇摆）。作用于 16 分网格的偶数步 |
 | `mono` | 单音轨模式（默认贝斯轨为 true，自动截断重叠音符防止糊音）。旋律 Solo 轨也可设 `true` |
 
@@ -75,7 +79,7 @@
 - `voicing`：默认和弦排列：`close`（密集原位）、`open`（开放排列）、`drop2`（爵士/钢琴常用 drop2）、`drop3`、`wide`、`power`（强力五和弦 1-5-1）、`octave`、`shell`（根三五/三七壳）、`rootless`（无根音爵士排列）、`guitar`（按指板品位搜索真人可弹吉他指法）。
 - `strum`：扫弦错位秒数（如 `0.02` 表示每根弦依次晚 20ms 发声，`true` = 0.028s），让和弦不机械。
 - `position`：吉他品位位置参考（默认 3），`guitar` 指法会自动围绕该品位找 4 品跨度内的可弹指法。
-- `voice_lead`：默认 `true`，自动给相邻钢琴和弦做八度平滑声部连接，避免低音来回跳八度。
+- `voice_lead`：默认 `true`。相邻同音区 `close/open/shell` 柱式和弦在相邻八度搜索，优先保留共同音、减少跳进和低音拥挤。不改显式转位、斜杠和弦、吉他指法及贝斯。需固定原位就设 `false`。
 - `arp`：给当前轨道的所有 `chords` 开启琶音器！写 `true` 或用对象 `{"pattern":"up|down|updown|downup|random|converge|up2","step":0.25,"octaves":1,"gate":0.88}`。开启后每个和弦事件自动展开为分解琶音（适合清音吉他分解、合成器琶音、钢琴流动伴奏）。
 - `sustain`：钢琴延音踏板列表 `[{"t": 拍位, "dur": 拍数}]`，导出为 CC64 踏板信号。
 

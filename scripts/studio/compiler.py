@@ -7,6 +7,8 @@ from bisect import bisect_right
 
 import numpy as np
 
+from .performance import role_for, connect, shape_events, balance
+
 from .presets import INSTRUMENTS, DRUM_VOICES, resolve_instrument, resolve_kit, resolve_drum, resolve_amp
 from .theory import (note_to_midi, duration_beats, chord_notes, roman_to_chord, guitar_voicing, arpeggiate,
                      midi_to_note)
@@ -203,7 +205,9 @@ def expand_track(track: dict, tempo: TempoMap, score: dict, track_idx: int, beat
     base_octave = track.get("octave", 3)
     strum_default = track.get("strum", 0.0)
     arp_cfg = track.get("arp")
-    humanize = float(np.clip(track.get("humanize", 0.04), 0.0, 1.0))
+    role = role_for(track, (preset or {}).get('category'), is_drum)
+    expressive = score.get('expressive', True)
+    humanize = float(np.clip(track.get('humanize', score.get('humanize', 0.10 if expressive else 0.0)), 0.0, 1.0))
     swing = float(np.clip(track.get("swing", score.get("swing", 0.0)), 0.0, 1.0))
     rng = random.Random(int(score.get("seed", 42)) * 1009 + track_idx * 131 + 7)
 
@@ -235,7 +239,7 @@ def expand_track(track: dict, tempo: TempoMap, score: dict, track_idx: int, beat
             push_note(note_to_midi(p) + transpose, t_b, dur_b, vel, extra)
 
     # 2. Chords (+ optional track-level arpeggiator)
-    prev_center = None
+    previous, anchor, last_register = [], None, None
     prev_g_pos = int(track.get("position", 3))
     key_name = score.get("key", "C major")
     chord_cursor = 0.0
@@ -297,17 +301,18 @@ def expand_track(track: dict, tempo: TempoMap, score: dict, track_idx: int, beat
             notes = [n + transpose for n in notes]
             if spec.get("invert", 0):
                 notes = _apply_inversion(notes, int(spec["invert"]))
-            # Smooth voice leading: keep mean register close to previous chord
-            if spec.get("voice_lead", track.get("voice_lead", True)) and voicing not in ("power", "octave") and notes:
-                mean_n = sum(notes) / len(notes)
-                if prev_center is not None:
-                    tries = 0
-                    while abs(mean_n - prev_center) > 8.0 and tries < 4:
-                        shift = -12 if mean_n > prev_center else 12
-                        notes = [n + shift for n in notes]
-                        mean_n += shift
-                        tries += 1
-                prev_center = sum(notes) / len(notes)
+            # Do not change written inversions, slash bass, register changes or guitar fingerings.
+            register = (octv, voicing)
+            if (notes and role != 'bass' and voicing in ('close', 'open', 'shell') and not spec.get('invert')
+                    and '/' not in chord_sym and spec.get('voice_lead', track.get('voice_lead', True))):
+                if last_register != register:
+                    previous, anchor = [], sum(notes) / len(notes)
+                notes = connect(notes, previous, anchor)
+                previous, last_register = notes, register
+            else:
+                last_register = None
+        if is_guitar_v:
+            last_register = None
         strum_sec = spec.get("strum", strum_default)
         if strum_sec is True:
             strum_sec = 0.028
@@ -317,11 +322,9 @@ def expand_track(track: dict, tempo: TempoMap, score: dict, track_idx: int, beat
             if strum_sec > 0:
                 off = i * strum_sec
                 push_note(n, t_b, dur_b, vel * (1.0 - i * 0.025), d)
-                # Convert small strum offset (seconds) into beat offset at current local tempo
-                last = raw_notes[-1]
-                sec0 = tempo.beat_to_sec(t_b)
-                last["t"] = t_b
-                last["strum_sec"] = off
+                # Compress an overlong strum proportionally to fit the written chord.
+                span = 0.8 * tempo.beats_dur_to_sec(t_b, dur_b)
+                raw_notes[-1]['strum_sec'] = min(off, span * i / max(1, len(notes) - 1))
             else:
                 push_note(n, t_b, dur_b, vel * (1.0 - i * 0.015), d)
 
@@ -370,33 +373,35 @@ def expand_track(track: dict, tempo: TempoMap, score: dict, track_idx: int, beat
         n_dict.update(extra)
         raw_notes.append(n_dict)
 
-    # Compile times (seconds) + strum offsets + swing + humanize + overlap management
+    # A repeated chord block or drum fill can double-trigger the same MIDI note.
+    unique = {}
+    for n in raw_notes:
+        key = (round(n['t'], 7), n['midi'], n.get('_drum', is_drum), n.get('pitch'))
+        prev = unique.get(key)
+        if prev is not None:
+            n['dur'] = max(prev['dur'], n['dur'])
+            n['vel'] = max(prev['vel'], n['vel'])
+        unique[key] = n
+    raw_notes = list(unique.values())
+    if expressive:
+        shape_events(raw_notes, role, humanize, beats_per_bar, score.get('time_signature', [4, 4]),
+                     int(score.get('seed', 42)), rng)
+
+    def swung(beat):
+        # Piecewise-linear warp on each pair of sixteenths: 1:1 -> 2:1.
+        # Warp releases too, so short offbeats cannot spill into the next beat.
+        phase = beat % 0.5
+        return beat + min(phase, 0.5-phase) * swing / 3.0
+
     compiled = []
     for d in raw_notes:
         t_b = d["t"]
-        if swing > 0.0 and not d.get("_drum", is_drum):
-            frac = t_b % 1.0
-            slot = round(frac / 0.25) % 4
-            if abs(frac / 0.25 - round(frac / 0.25)) < 0.02 and slot % 2 == 1:
-                shift_b = swing * (1.0 / 6.0)
-                sec_t = tempo.beat_to_sec(t_b + shift_b)
-            else:
-                sec_t = tempo.beat_to_sec(t_b)
-        elif swing > 0.0 and d.get("_drum", is_drum):
-            frac = t_b % 1.0
-            slot = round(frac / 0.25)
-            if abs(frac / 0.25 - slot) < 0.02 and slot % 2 == 1:
-                sec_t = tempo.beat_to_sec(t_b + swing * (1.0 / 6.0))
-            else:
-                sec_t = tempo.beat_to_sec(t_b)
-        else:
-            sec_t = tempo.beat_to_sec(t_b)
-        strum_s = d.pop("strum_sec", 0.0)
-        # Apply strum offset in seconds
-        jitter_t = rng.gauss(0.0, humanize * 0.010) if humanize > 0 else 0.0
-        sec_start = max(0.0, sec_t + strum_s + jitter_t)
-        dur_sec = tempo.beats_dur_to_sec(t_b, d["dur"]) + strum_s
-        vel = min(1.0, max(0.02, d["vel"] * (1.0 + rng.uniform(-1.0, 1.0) * humanize * 0.14))) if humanize > 0 else d["vel"]
+        sec_t = tempo.beat_to_sec(swung(t_b))
+        sec_end = tempo.beat_to_sec(swung(t_b + d['dur']))
+        strum_s = d.pop('strum_sec', 0.0)
+        sec_start = max(0.0, sec_t + strum_s + d.pop('_feel', 0.0))
+        dur_sec = (sec_end - sec_t - strum_s) * d.pop('_gate', 1.0)
+        vel = min(1.0, max(0.02, d['vel']))
         out = dict(d)
         out.update({"t": t_b, "vel": vel, "sec": sec_start, "sec_dur": max(0.02, dur_sec)})
         compiled.append(out)
@@ -445,6 +450,8 @@ def expand_track(track: dict, tempo: TempoMap, score: dict, track_idx: int, beat
 
     return {
         "name": t_name,
+        "role": role,
+        "width": float(track.get('width', 1.0)),
         "instrument": inst_key,
         "program": program,
         "bank": bank,
@@ -476,13 +483,18 @@ def compile_score(score_in: dict) -> dict:
     bpm = float(score.get("bpm", 120.0))
     ts = score.get("time_signature", [4, 4])
     ts_num, ts_den = (int(ts[0]), int(ts[1])) if isinstance(ts, (list, tuple)) and len(ts) >= 2 else (4, 4)
+    if not 10 <= bpm <= 400 or ts_num <= 0 or ts_den <= 0:
+        raise ValueError('Check BPM (10..400) and positive time signature.')
     beats_per_bar = ts_num * (4.0 / ts_den)
+    score['time_signature'] = [ts_num, ts_den]
     tempo = TempoMap(bpm, score.get("tempo_map"), beats_per_bar)
     tracks_in = score.get("tracks") or []
     if not tracks_in:
         raise ValueError("Score has no tracks. Add at least one track in 'tracks'.")
 
     compiled_tracks = [expand_track(t, tempo, score, i, beats_per_bar) for i, t in enumerate(tracks_in)]
+    if score.get('auto_balance', True):
+        balance(compiled_tracks, tracks_in)
     max_sec = 0.0
     max_beats = 0.0
     for tr in compiled_tracks:
